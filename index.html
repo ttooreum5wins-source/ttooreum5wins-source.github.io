@@ -3,1174 +3,1269 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UX/UI Design Portfolio — 막오름</title>
-  <meta name="description" content="사용자 경험과 제품 구조를 설계하는 UX/UI 디자이너 포트폴리오">
+  <title>막오름 — UX/UI &amp; Product Design Portfolio</title>
+  <meta name="description" content="Instrument 디자인 시스템을 벤치마킹한 신입 UX/UI · 프로덕트 디자이너 포트폴리오">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* Instrument editorial minimalism (#070708, generous negative space, crisp hairline rhythm)
-       + RightBrain structured UX case study narrative (Overview -> Challenge -> Strategy -> Solution -> System) */
+    /* Benchmarked directly from Instrument (instrument.com) design system:
+       - Palette: #070708 base canvas, #000000 deep contrast frames, #111113 subtle surface, #e8e8e9 ink
+       - Type: Instrument Sans + Noto Sans KR, editorial tight tracking (-0.03em ~ -0.04em)
+       - Geometry: sharp 0px editorial frames, hairline 1px dividers, generous whitespace
+       - Motion: slow deliberate cubic-bezier(0.22, 1, 0.36, 1) reveals & image scale */
     :root {
       --bg: #070708;
-      --bg-soft: #0e0e10;
-      --surface: #141417;
-      --surface-hover: #1b1b20;
+      --bg-deep: #000000;
+      --surface: #111113;
+      --surface-2: #18181b;
       --ink: #e8e8e9;
-      --ink-sub: #a1a1a8;
-      --ink-mute: #6b6b73;
-      --line: rgba(232, 232, 233, 0.12);
-      --line-strong: rgba(232, 232, 233, 0.24);
+      --ink-dim: #9d9da3;
+      --ink-mute: #67676e;
+      --line: rgba(232, 232, 233, 0.14);
+      --line-strong: rgba(232, 232, 233, 0.32);
       --white: #ffffff;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --container: 1320px;
+      --max: 1400px;
+      --pad: clamp(20px, 4vw, 56px);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html {
-      scroll-behavior: smooth;
       background: var(--bg);
       color: var(--ink);
-      font-family: "Inter", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      font-family: "Instrument Sans", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
     }
     body {
       background: var(--bg);
       color: var(--ink);
+      min-height: 100vh;
       overflow-x: hidden;
       word-break: keep-all;
       line-height: 1.55;
     }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; }
-    img, svg { display: block; max-width: 100%; }
+    input, textarea { font-family: inherit; color: inherit; }
+    svg, img { display: block; max-width: 100%; }
 
-    .wrap {
+    .container {
       width: 100%;
-      max-width: var(--container);
+      max-width: var(--max);
       margin: 0 auto;
-      padding: 0 clamp(20px, 4vw, 56px);
+      padding: 0 var(--pad);
     }
 
-    /* Navigation — Instrument style minimal sticky bar */
-    .nav {
+    /* Fixed Minimal Header — Instrument style */
+    .header {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 40;
-      transition: background 280ms var(--ease), border-color 280ms var(--ease), backdrop-filter 280ms var(--ease);
-      border-bottom: 1px solid transparent;
-    }
-    .nav.scrolled {
-      background: rgba(7, 7, 8, 0.82);
+      inset: 0 0 auto 0;
+      z-index: 60;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      background: rgba(7, 7, 8, 0.72);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom-color: var(--line);
+      border-bottom: 1px solid var(--line);
     }
-    .nav-inner {
+    .header-inner {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--pad);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 76px;
+      gap: 20px;
     }
-    .brand {
+    .logo {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
-      letter-spacing: -0.015em;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white);
+      white-space: nowrap;
     }
-    .brand-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--ink);
+    .logo-mark {
+      width: 12px;
+      height: 12px;
+      background: var(--white);
+      display: inline-block;
     }
-    .nav-links {
+    .nav {
       display: flex;
       align-items: center;
-      gap: clamp(18px, 3vw, 36px);
-      font-size: 13.5px;
-      color: var(--ink-sub);
+      gap: clamp(16px, 3vw, 38px);
     }
-    .nav-links a {
+    .nav a {
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
       position: relative;
-      padding: 4px 0;
+      padding: 6px 0;
       transition: color 200ms var(--ease);
     }
-    .nav-links a:hover { color: var(--white); }
-    .nav-cta {
-      color: var(--ink) !important;
-      border-bottom: 1px solid var(--line-strong);
+    .nav a:hover, .nav a.active { color: var(--white); }
+    .nav a.active::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 1px;
+      background: var(--white);
     }
-    .nav-cta:hover { border-bottom-color: var(--white); }
 
-    /* Sample banner — subtle editorial notice */
-    .sample-strip {
+    main { padding-top: 76px; min-height: calc(100vh - 76px); }
+    .page { display: none; animation: pageFade 360ms var(--ease); }
+    .page.active { display: block; }
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography helpers */
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+    .link-arrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 12px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      font-size: 12px;
-      color: var(--ink-sub);
-      margin-bottom: 36px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--white);
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 4px;
+      transition: border-color 200ms var(--ease), gap 220ms var(--ease);
     }
-    .sample-strip .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #e8e8e9;
-      opacity: 0.7;
+    .link-arrow:hover { border-color: var(--white); gap: 12px; }
+
+    /* Sample banner */
+    .dummy-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      color: var(--ink-dim);
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      margin-bottom: 32px;
     }
 
-    /* Hero — Instrument large editorial scale */
-    .hero {
-      padding: clamp(148px, 20vh, 210px) 0 clamp(80px, 12vh, 130px);
+    /* HOME */
+    .home-hero {
+      padding: clamp(80px, 13vh, 148px) 0 clamp(68px, 10vh, 112px);
       border-bottom: 1px solid var(--line);
     }
-    .hero-title {
-      font-size: clamp(40px, 7.2vw, 96px);
+    .hero-h1 {
+      font-size: clamp(40px, 7.6vw, 108px);
       font-weight: 500;
-      line-height: 1.04;
+      line-height: 1.01;
       letter-spacing: -0.04em;
       color: var(--white);
       max-width: 14ch;
     }
-    .hero-title .kr-line {
-      display: block;
-      margin-top: 10px;
-      font-size: clamp(22px, 3vw, 38px);
-      font-weight: 400;
-      line-height: 1.32;
-      letter-spacing: -0.025em;
-      color: var(--ink-sub);
-      max-width: 34ch;
-    }
-    .hero-meta {
-      margin-top: clamp(48px, 8vh, 84px);
+    .hero-sub-row {
+      margin-top: clamp(44px, 7vh, 72px);
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 28px;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: end;
       padding-top: 28px;
       border-top: 1px solid var(--line);
     }
-    .meta-k {
-      font-size: 12px;
-      color: var(--ink-mute);
-      margin-bottom: 6px;
-      letter-spacing: 0.02em;
-    }
-    .meta-v {
-      font-size: 15px;
-      color: var(--ink);
+    .hero-kr {
+      font-size: clamp(18px, 2.2vw, 26px);
       font-weight: 400;
+      line-height: 1.48;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      max-width: 34ch;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 24px;
     }
 
-    /* Section chrome */
-    .section {
-      padding: clamp(80px, 11vw, 136px) 0;
+    /* Showcase sections */
+    .band {
+      padding: clamp(72px, 10vw, 128px) 0;
       border-bottom: 1px solid var(--line);
     }
-    .section-head {
+    .band-head {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 24px;
       flex-wrap: wrap;
-      margin-bottom: clamp(40px, 6vw, 68px);
+      margin-bottom: clamp(36px, 5vw, 60px);
     }
-    .section-kicker {
-      font-size: 12.5px;
-      color: var(--ink-mute);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-    .section-title {
-      font-size: clamp(28px, 4vw, 48px);
+    .band-title {
+      margin-top: 12px;
+      font-size: clamp(28px, 4vw, 52px);
       font-weight: 500;
       letter-spacing: -0.03em;
-      line-height: 1.15;
+      line-height: 1.12;
       color: var(--white);
     }
-    .section-desc {
-      max-width: 44ch;
-      font-size: 15px;
-      color: var(--ink-sub);
-      line-height: 1.65;
-    }
 
-    /* Filter tabs — editorial minimal */
-    .filter-bar {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      flex-wrap: wrap;
-      margin-bottom: 36px;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 16px;
-    }
-    .filter-btn {
-      font-size: 14px;
-      color: var(--ink-mute);
-      position: relative;
-      padding: 4px 0;
-      transition: color 200ms var(--ease);
-    }
-    .filter-btn:hover { color: var(--ink); }
-    .filter-btn.active {
-      color: var(--white);
-      font-weight: 500;
-    }
-    .filter-btn.active::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -17px;
-      height: 1px;
-      background: var(--white);
-    }
-
-    /* Selected Work Grid — Instrument generous editorial cards */
+    /* Work Cards — Instrument sharp full-bleed geometry */
     .work-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(32px, 4vw, 56px) clamp(24px, 3vw, 44px);
+      gap: clamp(36px, 4.5vw, 64px) clamp(20px, 2.8vw, 40px);
     }
-    .project-card {
+    .work-card {
       display: flex;
       flex-direction: column;
       cursor: pointer;
-      text-align: left;
     }
-    .project-card[hidden] { display: none; }
-    .project-card.featured {
-      grid-column: 1 / -1;
-    }
-    .thumb {
+    .work-card.wide { grid-column: 1 / -1; }
+    .work-card[hidden] { display: none; }
+    .work-thumb {
       position: relative;
+      background: var(--bg-deep);
       aspect-ratio: 16 / 10;
-      background: var(--surface);
       overflow: hidden;
       border: 1px solid var(--line);
       transition: border-color 300ms var(--ease);
     }
-    .project-card.featured .thumb {
-      aspect-ratio: 16 / 8.2;
-    }
-    .thumb svg {
+    .work-card.wide .work-thumb { aspect-ratio: 16 / 7.8; }
+    .work-thumb svg {
       width: 100%;
       height: 100%;
-      transition: transform 700ms var(--ease);
+      transition: transform 800ms var(--ease);
     }
-    .project-card:hover .thumb {
-      border-color: var(--line-strong);
-    }
-    .project-card:hover .thumb svg {
-      transform: scale(1.03);
-    }
-    .thumb-tag {
-      position: absolute;
-      top: 18px;
-      left: 18px;
-      font-size: 11px;
-      letter-spacing: 0.04em;
-      color: var(--ink);
-      background: rgba(7, 7, 8, 0.72);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--line);
-      padding: 5px 10px;
-    }
-    .project-info {
-      padding-top: 20px;
+    .work-card:hover .work-thumb { border-color: var(--line-strong); }
+    .work-card:hover .work-thumb svg { transform: scale(1.03); }
+    .work-caption {
+      padding-top: 18px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
-    .project-row {
+    .work-row {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 16px;
     }
-    .project-title {
-      font-size: clamp(20px, 2.2vw, 28px);
+    .work-title {
+      font-size: clamp(20px, 2.1vw, 28px);
       font-weight: 500;
       letter-spacing: -0.025em;
       color: var(--white);
     }
-    .project-year {
-      font-size: 13px;
-      color: var(--ink-mute);
-      white-space: nowrap;
-    }
-    .project-sub {
-      font-size: 15px;
-      color: var(--ink-sub);
-      max-width: 56ch;
-    }
-    .project-meta {
-      margin-top: 6px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-      font-size: 12.5px;
-      color: var(--ink-mute);
-    }
-
-    /* Statement — Instrument breathing room */
-    .statement {
-      padding: clamp(96px, 14vw, 176px) 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .statement-text {
-      font-size: clamp(26px, 4.2vw, 54px);
-      font-weight: 400;
-      line-height: 1.24;
-      letter-spacing: -0.03em;
-      color: var(--ink);
-      max-width: 22ch;
-    }
-    .statement-text em {
-      font-style: normal;
-      color: var(--ink-mute);
-    }
-
-    /* RightBrain UX Process — 4 structured stages */
-    .process-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    .process-step {
-      padding: 36px 28px 36px 0;
-      border-right: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .process-step:not(:first-child) { padding-left: 28px; }
-    .process-step:last-child { border-right: none; padding-right: 0; }
-    .step-num {
+    .work-year { font-size: 13px; color: var(--ink-mute); white-space: nowrap; }
+    .work-desc { font-size: 15px; color: var(--ink-dim); max-width: 58ch; }
+    .work-meta {
+      margin-top: 4px;
       font-size: 12px;
-      color: var(--ink-mute);
-      letter-spacing: 0.08em;
-    }
-    .step-title {
-      font-size: 21px;
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      color: var(--white);
-    }
-    .step-desc {
-      font-size: 14px;
-      color: var(--ink-sub);
-      line-height: 1.65;
-    }
-    .step-list {
-      margin-top: auto;
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      font-size: 13px;
-      color: var(--ink-mute);
-    }
-
-    /* Capabilities & Tools */
-    .cap-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 1fr;
-      gap: clamp(40px, 6vw, 88px);
-    }
-    .cap-lead {
-      font-size: clamp(20px, 2.4vw, 28px);
-      font-weight: 400;
-      line-height: 1.45;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-    .cap-lead + p {
-      margin-top: 20px;
-      font-size: 15px;
-      color: var(--ink-sub);
-      line-height: 1.72;
-    }
-    .cap-list {
-      border-top: 1px solid var(--line);
-    }
-    .cap-row {
-      display: grid;
-      grid-template-columns: 140px 1fr;
-      gap: 16px;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--line);
-      align-items: baseline;
-    }
-    .cap-row dt {
-      font-size: 13px;
-      color: var(--ink-mute);
-    }
-    .cap-row dd {
-      font-size: 14.5px;
-      color: var(--ink);
-    }
-
-    /* Contact / Footer */
-    .footer {
-      padding: clamp(88px, 12vw, 150px) 0 48px;
-    }
-    .footer-title {
-      font-size: clamp(32px, 5.2vw, 68px);
-      font-weight: 500;
-      letter-spacing: -0.035em;
-      line-height: 1.12;
-      color: var(--white);
-      max-width: 16ch;
-    }
-    .footer-actions {
-      margin-top: 36px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px 32px;
-      align-items: center;
-    }
-    .footer-link {
-      font-size: 16px;
-      color: var(--ink);
-      border-bottom: 1px solid var(--line-strong);
-      padding-bottom: 4px;
-      transition: border-color 200ms var(--ease), color 200ms var(--ease);
-    }
-    .footer-link:hover {
-      color: var(--white);
-      border-bottom-color: var(--white);
-    }
-    .footer-bottom {
-      margin-top: 84px;
-      padding-top: 24px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 12.5px;
-      color: var(--ink-mute);
-    }
-
-    /* Case Study Modal — RightBrain logical structure */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(0, 0, 0, 0.8);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      display: none;
-      overflow-y: auto;
-      padding: clamp(20px, 4vw, 56px) clamp(14px, 3vw, 32px);
-    }
-    .modal-backdrop.open { display: block; animation: fadeIn 220ms var(--ease); }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    .modal {
-      max-width: 960px;
-      margin: 0 auto;
-      background: var(--bg-soft);
-      border: 1px solid var(--line-strong);
-      padding: clamp(28px, 5vw, 60px);
-      position: relative;
-      animation: liftIn 280ms var(--ease);
-    }
-    @keyframes liftIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-    .modal-close {
-      position: sticky;
-      top: 0;
-      float: right;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      color: var(--ink-sub);
-      border: 1px solid var(--line);
-      background: rgba(14, 14, 16, 0.9);
-      padding: 8px 14px;
-      transition: color 200ms var(--ease), border-color 200ms var(--ease);
-    }
-    .modal-close:hover { color: var(--white); border-color: var(--white); }
-    .cs-kicker {
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink-mute);
-      margin-bottom: 14px;
-    }
-    .cs-title {
-      font-size: clamp(28px, 4.4vw, 48px);
-      font-weight: 500;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      color: var(--white);
-      clear: both;
-    }
-    .cs-summary {
-      margin-top: 16px;
-      font-size: 17px;
-      color: var(--ink-sub);
-      max-width: 58ch;
-      line-height: 1.65;
-    }
-    .cs-facts {
-      margin-top: 32px;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 20px;
-      padding: 24px 0;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    .cs-fact-k { font-size: 12px; color: var(--ink-mute); margin-bottom: 6px; }
-    .cs-fact-v { font-size: 14px; color: var(--ink); }
-    .cs-outcomes {
-      margin-top: 36px;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-    .cs-outcome-box {
-      padding: 22px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-    }
-    .cs-outcome-num {
-      font-size: clamp(26px, 3vw, 34px);
-      font-weight: 500;
-      letter-spacing: -0.03em;
-      color: var(--white);
-    }
-    .cs-outcome-label {
-      margin-top: 6px;
-      font-size: 13px;
-      color: var(--ink-sub);
-    }
-    .cs-block {
-      margin-top: 48px;
-      display: grid;
-      grid-template-columns: 180px 1fr;
-      gap: 24px;
-      padding-top: 28px;
-      border-top: 1px solid var(--line);
-    }
-    .cs-block-label {
-      font-size: 12.5px;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--ink-mute);
     }
-    .cs-block-body h4 {
-      font-size: 19px;
-      font-weight: 500;
-      color: var(--white);
-      margin-bottom: 12px;
-      letter-spacing: -0.015em;
+
+    /* Statement band */
+    .statement-band {
+      padding: clamp(92px, 14vw, 176px) 0;
+      border-bottom: 1px solid var(--line);
     }
-    .cs-block-body p {
-      font-size: 15px;
-      color: var(--ink-sub);
-      line-height: 1.75;
+    .statement-quote {
+      font-size: clamp(28px, 4.8vw, 62px);
+      font-weight: 400;
+      line-height: 1.18;
+      letter-spacing: -0.035em;
+      color: var(--white);
+      max-width: 19ch;
+    }
+    .statement-quote span { color: var(--ink-mute); }
+
+    /* Home mini about strip */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(32px, 5vw, 80px);
+    }
+    .big-num-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      margin-top: 32px;
+    }
+    .big-num {
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: var(--white);
+    }
+    .big-num-label { font-size: 13px; color: var(--ink-mute); margin-top: 4px; }
+
+    /* WORK PAGE CONTROLS (Filter + Grid/Index Toggle) */
+    .work-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 18px;
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--line);
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 22px; }
+    .filter-btn {
+      font-size: 13.5px;
+      color: var(--ink-mute);
+      padding: 4px 0;
+      position: relative;
+      transition: color 200ms var(--ease);
+    }
+    .filter-btn:hover, .filter-btn.active { color: var(--white); }
+    .filter-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -19px;
+      height: 1px;
+      background: var(--white);
+    }
+    .view-toggle { display: inline-flex; border: 1px solid var(--line); }
+    .view-btn {
+      padding: 8px 14px;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      transition: background 180ms var(--ease), color 180ms var(--ease);
+    }
+    .view-btn.active { background: var(--white); color: var(--bg-deep); font-weight: 600; }
+
+    /* Index / List View */
+    .work-index { border-top: 1px solid var(--line); }
+    .index-row {
+      display: grid;
+      grid-template-columns: 60px 1.6fr 1fr 120px 64px;
+      gap: 16px;
+      align-items: center;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      transition: padding-left 220ms var(--ease), border-color 220ms var(--ease), background 220ms var(--ease);
+    }
+    .index-row:hover { padding-left: 12px; border-bottom-color: var(--line-strong); background: rgba(255,255,255,0.02); }
+    .index-row[hidden] { display: none; }
+    .index-no { font-size: 12px; color: var(--ink-mute); }
+    .index-title { font-size: 20px; font-weight: 500; color: var(--white); letter-spacing: -0.02em; }
+    .index-role { font-size: 14px; color: var(--ink-dim); }
+    .index-cat { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-mute); }
+    .index-year { font-size: 13px; color: var(--ink-mute); text-align: right; }
+
+    /* CASE STUDY DETAIL PAGE */
+    .cs-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      margin-bottom: 36px;
+      transition: color 200ms var(--ease);
+    }
+    .cs-back:hover { color: var(--white); }
+    .cs-hero {
+      padding: clamp(56px, 8vw, 96px) 0 48px;
+      border-bottom: 1px solid var(--line);
+    }
+    .cs-title {
+      margin-top: 16px;
+      font-size: clamp(32px, 5.6vw, 76px);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.038em;
+      color: var(--white);
+      max-width: 17ch;
+    }
+    .cs-lead {
+      margin-top: 24px;
+      font-size: clamp(17px, 2vw, 22px);
+      color: var(--ink-dim);
+      max-width: 56ch;
+      line-height: 1.55;
+    }
+    .cs-meta-bar {
+      margin-top: 44px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .cs-meta-k { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-mute); margin-bottom: 6px; }
+    .cs-meta-v { font-size: 15px; color: var(--ink); }
+    .cs-cover {
+      margin-top: 48px;
+      border: 1px solid var(--line);
+      background: var(--bg-deep);
+      aspect-ratio: 16 / 8.5;
+      overflow: hidden;
+    }
+    .cs-cover svg { width: 100%; height: 100%; }
+    .cs-outcomes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-bottom: 1px solid var(--line);
+    }
+    .cs-outcome {
+      padding: 40px 28px 40px 0;
+      border-right: 1px solid var(--line);
+    }
+    .cs-outcome:not(:first-child) { padding-left: 28px; }
+    .cs-outcome:last-child { border-right: none; padding-right: 0; }
+    .cs-outcome-val {
+      font-size: clamp(30px, 4vw, 48px);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: var(--white);
+    }
+    .cs-outcome-lbl { margin-top: 8px; font-size: 14px; color: var(--ink-dim); }
+    .cs-section {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 32px;
+      padding: clamp(48px, 6vw, 80px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .cs-section h3 {
+      font-size: clamp(22px, 2.5vw, 30px);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .cs-section p {
+      font-size: 16px;
+      color: var(--ink-dim);
+      line-height: 1.78;
+      max-width: 64ch;
+    }
+    .cs-bullets {
+      margin-top: 20px;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+    .cs-bullets li {
+      padding-left: 18px;
+      position: relative;
+      font-size: 15.5px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .cs-bullets li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--ink-mute);
     }
     .cs-compare {
-      margin-top: 20px;
+      margin-top: 28px;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 20px;
     }
-    .cs-compare-card {
-      padding: 20px;
-      border: 1px solid var(--line);
+    .cs-compare-box {
+      padding: 28px;
       background: var(--surface);
+      border: 1px solid var(--line);
     }
-    .cs-compare-card .tag {
+    .cs-compare-box .eyebrow { display: block; margin-bottom: 12px; }
+    .cs-compare-box p { font-size: 15px; color: var(--ink); line-height: 1.65; }
+    .next-project {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding: clamp(64px, 9vw, 112px) 0;
+      cursor: pointer;
+    }
+    .next-project:hover .next-title { opacity: 0.72; }
+    .next-title {
+      margin-top: 10px;
+      font-size: clamp(28px, 4.4vw, 56px);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      transition: opacity 220ms var(--ease);
+    }
+
+    /* ABOUT & RESUME PAGE */
+    .timeline { border-top: 1px solid var(--line); }
+    .tl-row {
+      display: grid;
+      grid-template-columns: 180px 1fr 140px;
+      gap: 24px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+    .tl-period { font-size: 13.5px; color: var(--ink-mute); }
+    .tl-role { font-size: 19px; font-weight: 500; color: var(--white); letter-spacing: -0.015em; }
+    .tl-org { font-size: 14.5px; color: var(--ink-dim); margin-top: 4px; }
+    .tl-desc { font-size: 14.5px; color: var(--ink-dim); margin-top: 8px; line-height: 1.65; }
+    .tl-type { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute); text-align: right; }
+
+    .cap-table { border-top: 1px solid var(--line); }
+    .cap-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 20px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+    .cap-k { font-size: 13px; color: var(--ink-mute); letter-spacing: 0.04em; text-transform: uppercase; }
+    .cap-v { font-size: 15.5px; color: var(--ink); line-height: 1.6; }
+
+    /* CONTACT PAGE */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 96px);
+      align-items: start;
+    }
+    .contact-big {
+      font-size: clamp(28px, 4.2vw, 54px);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--white);
+      margin-top: 14px;
+    }
+    .copy-email-btn {
+      margin-top: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      border: 1px solid var(--line-strong);
+      font-size: 15px;
+      color: var(--white);
+      transition: background 200ms var(--ease), color 200ms var(--ease);
+    }
+    .copy-email-btn:hover { background: var(--white); color: var(--bg-deep); }
+    .contact-links {
+      margin-top: 40px;
+      border-top: 1px solid var(--line);
+    }
+    .contact-link-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+      color: var(--ink);
+      transition: color 180ms var(--ease), padding-left 180ms var(--ease);
+    }
+    .contact-link-row:hover { color: var(--white); padding-left: 8px; }
+    .form { display: flex; flex-direction: column; gap: 20px; }
+    .field label {
+      display: block;
       font-size: 11.5px;
-      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       color: var(--ink-mute);
       margin-bottom: 8px;
-      display: block;
     }
-    .cs-compare-card p { font-size: 14px; color: var(--ink); line-height: 1.6; }
-
-    /* Reveal on scroll */
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 700ms var(--ease), transform 700ms var(--ease);
+    .field input, .field textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line-strong);
+      padding: 12px 0;
+      font-size: 15.5px;
+      color: var(--white);
+      border-radius: 0;
+      transition: border-color 200ms var(--ease);
     }
-    .reveal.in { opacity: 1; transform: translateY(0); }
+    .field input:focus, .field textarea:focus { outline: none; border-bottom-color: var(--white); }
+    .submit-btn {
+      align-self: flex-start;
+      padding: 14px 28px;
+      background: var(--white);
+      color: var(--bg-deep);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: opacity 200ms var(--ease);
+    }
+    .submit-btn:hover { opacity: 0.85; }
+    .form-notice { font-size: 13px; color: var(--ink-dim); min-height: 20px; }
 
-    /* Responsive */
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 40px 0 48px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--ink-mute);
+    }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a:hover { color: var(--white); }
+
     @media (max-width: 960px) {
-      .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .process-step:nth-child(2n) { border-right: none; padding-right: 0; }
-      .process-step:nth-child(2n+1) { padding-left: 0; }
-      .process-step:nth-child(1), .process-step:nth-child(2) { border-bottom: 1px solid var(--line); }
-      .cap-grid { grid-template-columns: 1fr; }
-      .cs-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .cs-block { grid-template-columns: 1fr; gap: 12px; }
+      .hero-sub-row, .split-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-actions { justify-content: flex-start; }
+      .cs-section { grid-template-columns: 1fr; gap: 16px; }
+      .cs-meta-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tl-row { grid-template-columns: 1fr; gap: 6px; }
+      .tl-type { text-align: left; }
+      .index-row { grid-template-columns: 44px 1fr 64px; }
+      .index-role, .index-cat { display: none; }
     }
     @media (max-width: 720px) {
-      .hero-meta { grid-template-columns: 1fr; gap: 18px; }
-      .work-grid { grid-template-columns: 1fr; }
-      .project-card.featured { grid-column: auto; }
-      .project-card.featured .thumb { aspect-ratio: 16 / 10; }
-      .process-grid { grid-template-columns: 1fr; }
-      .process-step, .process-step:not(:first-child) {
-        padding: 28px 0;
+      .work-grid, .cs-compare, .cs-outcomes { grid-template-columns: 1fr; }
+      .work-card.wide { grid-column: auto; }
+      .work-card.wide .work-thumb { aspect-ratio: 16 / 10; }
+      .cs-outcome, .cs-outcome:not(:first-child) {
+        padding: 24px 0;
         border-right: none;
         border-bottom: 1px solid var(--line);
       }
-      .process-step:last-child { border-bottom: none; }
+      .cs-outcome:last-child { border-bottom: none; }
       .cap-row { grid-template-columns: 1fr; gap: 6px; }
-      .cs-outcomes, .cs-compare { grid-template-columns: 1fr; }
-      .nav-links { gap: 16px; font-size: 13px; }
+      .nav { gap: 14px; }
+      .nav a { font-size: 11.5px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .reveal { opacity: 1; transform: none; transition: none; }
-      .thumb svg { transition: none; }
+      .page.active { animation: none; }
+      .work-thumb svg { transition: none; }
     }
   </style>
 </head>
 <body>
-  <header class="nav" id="nav">
-    <div class="wrap nav-inner">
-      <a class="brand" href="#top">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>막오름 · UX/UI</span>
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo" href="#/">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span>MAGOLEUM</span>
       </a>
-      <nav class="nav-links" aria-label="주요 메뉴">
-        <a href="#work">Work</a>
-        <a href="#process">Process</a>
-        <a href="#about">About</a>
-        <a class="nav-cta" href="#contact">Contact</a>
+      <nav class="nav" aria-label="주 메뉴">
+        <a href="#/" data-nav="home">Home</a>
+        <a href="#/work" data-nav="work">Work</a>
+        <a href="#/about" data-nav="about">About</a>
+        <a href="#/contact" data-nav="contact">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="wrap">
-        <div class="sample-strip">
-          <span class="dot" aria-hidden="true"></span>
-          <span>Portfolio Framework · 실제 프로젝트 자료로 교체 예정</span>
-        </div>
-        <h1 class="hero-title">
-          Clarity in every interaction.
-          <span class="kr-line">복잡한 문제를 명료한 구조와 설득력 있는 화면으로 푸는 UX/UI 디자이너 막오름입니다.</span>
-        </h1>
-        <div class="hero-meta">
-          <div>
-            <div class="meta-k">Focus</div>
-            <div class="meta-v">Product Design · UX/UI · Design System</div>
-          </div>
-          <div>
-            <div class="meta-k">Approach</div>
-            <div class="meta-v">Research-backed structure &amp; interactive craft</div>
-          </div>
-          <div>
-            <div class="meta-k">Availability</div>
-            <div class="meta-v">2026 신입 UX/UI · 프로덕트 디자이너 포지션 오픈</div>
+  <main>
+    <!-- ================= HOME ================= -->
+    <div class="page" id="page-home">
+      <section class="home-hero">
+        <div class="container">
+          <div class="dummy-tag">PORTFOLIO DRAFT · 더미 데이터 적용됨 (실제 이력·프로젝트로 교체 예정)</div>
+          <h1 class="hero-h1">Designing products that feel effortless.</h1>
+          <div class="hero-sub-row">
+            <p class="hero-kr">
+              사용자의 맥락을 구조로 번역하고, 망설임 없이 행동하게 만드는 인터페이스를 설계하는 신입 UX/UI · 프로덕트 디자이너 막오름입니다.
+            </p>
+            <div class="hero-actions">
+              <a class="link-arrow" href="#/work">View all work <span>→</span></a>
+              <a class="link-arrow" href="#/about">About &amp; Resume <span>→</span></a>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Selected Work -->
-    <section class="section" id="work">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <div class="section-kicker">Selected Work</div>
-            <h2 class="section-title">문제를 정의하고 구조로 푼 작업들</h2>
+      <section class="band">
+        <div class="container">
+          <div class="band-head">
+            <div>
+              <div class="eyebrow">Selected Work</div>
+              <h2 class="band-title">최근 집중한 프로젝트</h2>
+            </div>
+            <a class="link-arrow" href="#/work">Explore 5 case studies <span>→</span></a>
           </div>
-          <p class="section-desc">
-            각 카드를 클릭하면 <strong>Overview → Challenge &amp; Goal → UX Strategy → Solution(As-Is / To-Be) → Outcome</strong> 순서의 케이스 스터디가 열립니다. 현재 수록된 항목은 레이아웃 확인용 샘플입니다.
+          <div class="work-grid" id="homeWorkGrid"></div>
+        </div>
+      </section>
+
+      <section class="statement-band">
+        <div class="container">
+          <p class="statement-quote">
+            Good UX disappears into the task. <span>I obsess over structure, flow, and the quiet details in between.</span>
           </p>
         </div>
+      </section>
 
-        <div class="filter-bar" role="tablist" aria-label="프로젝트 필터">
-          <button class="filter-btn active" type="button" data-filter="all">All (4)</button>
-          <button class="filter-btn" type="button" data-filter="mobile">Mobile App</button>
-          <button class="filter-btn" type="button" data-filter="web">Web · Platform</button>
-          <button class="filter-btn" type="button" data-filter="system">Design System</button>
-        </div>
-
-        <div class="work-grid" id="workGrid"></div>
-      </div>
-    </section>
-
-    <!-- Statement -->
-    <section class="statement">
-      <div class="wrap reveal">
-        <p class="statement-text">
-          예쁜 화면보다 먼저, <em>사용자가 망설이지 않고 다음 행동으로 넘어가는</em> 구조를 만듭니다.
-        </p>
-      </div>
-    </section>
-
-    <!-- RightBrain-inspired UX Process -->
-    <section class="section" id="process">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <div class="section-kicker">UX Process</div>
-            <h2 class="section-title">근거에서 결과까지 이어지는 4단계</h2>
+      <section class="band">
+        <div class="container">
+          <div class="split-grid">
+            <div>
+              <div class="eyebrow">Profile &amp; Capabilities</div>
+              <h2 class="band-title">리서치부터 시스템, 코드 이해까지.</h2>
+            </div>
+            <div>
+              <p style="font-size:16px; color:var(--ink-dim); line-height:1.75;">
+                복잡한 금융·커머스·SaaS 문제를 정보 구조(IA)와 인터랙션으로 풀어내는 데 강점이 있습니다. Figma Variables 기반 디자인 시스템 구축과 HTML/CSS 프로토타이핑까지 직접 다루며 개발 팀과 같은 언어로 소통합니다.
+              </p>
+              <div class="big-num-grid">
+                <div><div class="big-num">5</div><div class="big-num-label">Case Studies (더미)</div></div>
+                <div><div class="big-num">24+</div><div class="big-num-label">System Components</div></div>
+                <div><div class="big-num">2026</div><div class="big-num-label">신입 포지션 오픈</div></div>
+              </div>
+              <div style="margin-top:32px;">
+                <a class="link-arrow" href="#/about">이력 · 경력 상세 보기 <span>→</span></a>
+              </div>
+            </div>
           </div>
-          <p class="section-desc">
-            국내 UX 컨설팅 에이전시의 실무 프로세스를 개인 프로젝트 규모에 맞게 압축해, 의사결정마다 이유를 남깁니다.
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= WORK LIST ================= -->
+    <div class="page" id="page-work">
+      <section class="band" style="padding-top:clamp(56px, 8vw, 96px);">
+        <div class="container">
+          <div class="eyebrow">Portfolio Index</div>
+          <h1 class="band-title" style="font-size:clamp(34px, 5.4vw, 72px); margin-bottom:20px;">Selected Work (2024–2026)</h1>
+          <p style="font-size:16px; color:var(--ink-dim); max-width:56ch; margin-bottom:44px;">
+            카드를 클릭하면 각 프로젝트의 전용 상세페이지로 이동합니다. 그리드와 인덱스 리스트를 전환해 빠르게 훑어볼 수 있습니다.
           </p>
-        </div>
 
-        <div class="process-grid reveal">
-          <article class="process-step">
-            <div class="step-num">01</div>
-            <h3 class="step-title">Discover</h3>
-            <p class="step-desc">문제의 본질과 실제 사용자 맥락을 파악합니다. 막연한 가설 대신 인터뷰와 데이터로 병목을 찾습니다.</p>
-            <ul class="step-list">
-              <li>Desk Research &amp; Benchmarking</li>
-              <li>In-Depth Interview</li>
-              <li>Heuristic Evaluation</li>
-            </ul>
-          </article>
-          <article class="process-step">
-            <div class="step-num">02</div>
-            <h3 class="step-title">Define</h3>
-            <p class="step-desc">수집한 인사이트를 핵심 과제로 좁히고, 정보 구조(IA)와 사용자 여정을 명료하게 다시 설계합니다.</p>
-            <ul class="step-list">
-              <li>Customer Journey Map</li>
-              <li>Information Architecture</li>
-              <li>User Flow &amp; Wireframe</li>
-            </ul>
-          </article>
-          <article class="process-step">
-            <div class="step-num">03</div>
-            <h3 class="step-title">Design</h3>
-            <p class="step-desc">일관된 타이포그래피·그리드·컴포넌트 규칙으로 실제 제품처럼 동작하는 인터페이스를 완성합니다.</p>
-            <ul class="step-list">
-              <li>UI Design &amp; Prototyping</li>
-              <li>Design System &amp; Tokens</li>
-              <li>Micro Interaction</li>
-            </ul>
-          </article>
-          <article class="process-step">
-            <div class="step-num">04</div>
-            <h3 class="step-title">Validate</h3>
-            <p class="step-desc">사용성 테스트와 피드백으로 의도와 실제 행동의 간극을 좁히고, 다음 버전까지 연결합니다.</p>
-            <ul class="step-list">
-              <li>Usability Testing</li>
-              <li>QA &amp; Handoff Guide</li>
-              <li>Metric Retrospective</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- About & Capabilities -->
-    <section class="section" id="about">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <div class="section-kicker">About</div>
-            <h2 class="section-title">기획적 사고와 시각적 완성도 사이</h2>
+          <div class="work-toolbar">
+            <div class="filters" role="tablist" aria-label="카테고리 필터">
+              <button class="filter-btn active" type="button" data-filter="all">All</button>
+              <button class="filter-btn" type="button" data-filter="mobile">Mobile App</button>
+              <button class="filter-btn" type="button" data-filter="web">Web · SaaS</button>
+              <button class="filter-btn" type="button" data-filter="system">Design System</button>
+              <button class="filter-btn" type="button" data-filter="research">UX Research</button>
+            </div>
+            <div class="view-toggle" role="group" aria-label="보기 방식">
+              <button class="view-btn active" type="button" data-view="grid">Grid</button>
+              <button class="view-btn" type="button" data-view="list">Index</button>
+            </div>
           </div>
+
+          <div class="work-grid" id="workListGrid"></div>
+          <div class="work-index" id="workListIndex" style="display:none;"></div>
         </div>
-        <div class="cap-grid reveal">
-          <div>
-            <p class="cap-lead">
-              사용자 리서치에서 출발해 인터랙티브 프로토타입과 웹 구현까지 연결하는 디자이너를 지향합니다.
+      </section>
+    </div>
+
+    <!-- ================= CASE STUDY DETAIL ================= -->
+    <div class="page" id="page-detail">
+      <div class="container" id="detailRoot"></div>
+    </div>
+
+    <!-- ================= ABOUT & RESUME ================= -->
+    <div class="page" id="page-about">
+      <section class="band" style="padding-top:clamp(56px, 8vw, 96px);">
+        <div class="container">
+          <div class="dummy-tag">SAMPLE BIO · 실제 이름·학력·이력 문구로 교체 가능</div>
+          <div class="eyebrow">About</div>
+          <h1 class="band-title" style="font-size:clamp(32px, 5vw, 68px); max-width:16ch;">문제를 끝까지 이해하고, 간결하게 구현합니다.</h1>
+          <div class="split-grid" style="margin-top:48px;">
+            <p style="font-size:17px; color:var(--ink); line-height:1.75;">
+              안녕하세요, UX/UI 및 프로덕트 디자이너 막오름입니다. 좋은 디자인은 시각적 장식을 더하는 일이 아니라, 사용자가 목표에 도달하는 길목의 불필요한 결정을 덜어내는 일이라고 믿습니다.
             </p>
-            <p>
-              여기에 실제 본인 소개 문단, 전공/교육 이력, 수상·대외활동 또는 디자인 철학을 3~4줄로 채우면 완성됩니다. 개발자와 원활히 소통하기 위해 HTML/CSS 구조와 컴포넌트 토큰 체계에도 꾸준히 관심을 두고 있습니다.
+            <p style="font-size:16px; color:var(--ink-dim); line-height:1.8;">
+              리서치 인터뷰와 데이터 분석으로 진짜 병목을 정의하고, Figma 디자인 시스템과 인터랙티브 프로토타입으로 빠르게 검증합니다. HTML/CSS/JavaScript 구현 감각을 함께 익혀 협업 과정에서 의도가 손실되지 않도록 노력합니다. (※ 이력 항목은 현재 더미 데이터입니다.)
             </p>
           </div>
-          <dl class="cap-list">
-            <div class="cap-row">
-              <dt>Core Skills</dt>
-              <dd>UX Planning · IA · UI Design · Prototyping · Design System</dd>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="container">
+          <div class="band-head">
+            <div>
+              <div class="eyebrow">Experience &amp; Education</div>
+              <h2 class="band-title">이력 요약</h2>
             </div>
-            <div class="cap-row">
-              <dt>Design Tools</dt>
-              <dd>Figma (Auto Layout · Variables · Prototyping) · FigJam</dd>
+            <a class="link-arrow" href="#/contact">이력서 PDF 요청하기 <span>→</span></a>
+          </div>
+          <div class="timeline">
+            <div class="tl-row">
+              <div class="tl-period">2026.03 – 2026.08</div>
+              <div>
+                <div class="tl-role">UX/UI 프로덕트 디자인 부트캠프 (더미)</div>
+                <div class="tl-org">○○ 아카데미 · 서울</div>
+                <p class="tl-desc">핀테크·SaaS 실전 팀 프로젝트 3건 수행, 사용자 인터뷰 18명 진행 및 Figma 디자인 시스템 구축.</p>
+              </div>
+              <div class="tl-type">Education</div>
             </div>
-            <div class="cap-row">
-              <dt>Build &amp; AI</dt>
-              <dd>HTML / CSS / JS · Design-to-Code · AI Workflow</dd>
+            <div class="tl-row">
+              <div class="tl-period">2025.09 – 2026.02</div>
+              <div>
+                <div class="tl-role">디지털 에이전시 UX/UI 인턴 (더미)</div>
+                <div class="tl-org">스튜디오 ○○ · 서울 강남구</div>
+                <p class="tl-desc">모바일 커머스 리뉴얼 와이어프레임 설계, QA 시트 정리 및 컴포넌트 가이드 문서화 보조.</p>
+              </div>
+              <div class="tl-type">Internship</div>
             </div>
-            <div class="cap-row">
-              <dt>Education</dt>
-              <dd>실제 학력 / 부트캠프 이력 입력 예정</dd>
+            <div class="tl-row">
+              <div class="tl-period">2021.03 – 2025.02</div>
+              <div>
+                <div class="tl-role">시각디자인 / HCI 관련 전공 학사 (더미)</div>
+                <div class="tl-org">○○대학교</div>
+                <p class="tl-desc">인터랙션 디자인, 타이포그래피, 사용자 경험 리서치 과목 이수 · 졸업 전시 우수작 선정(예시).</p>
+              </div>
+              <div class="tl-type">Degree</div>
             </div>
+            <div class="tl-row">
+              <div class="tl-period">2024.11</div>
+              <div>
+                <div class="tl-role">UX 디자인 해커톤 우수상 (더미)</div>
+                <div class="tl-org">○○ 디자인 컨퍼런스</div>
+                <p class="tl-desc">고령층 비대면 예약 동선 간소화 프로토타입 설계 및 발표.</p>
+              </div>
+              <div class="tl-type">Award</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="container">
+          <div class="eyebrow" style="margin-bottom:14px;">Capabilities &amp; Tools</div>
+          <h2 class="band-title" style="margin-bottom:36px;">할 수 있는 일과 다루는 도구</h2>
+          <dl class="cap-table">
+            <div class="cap-row"><dt class="cap-k">UX Strategy</dt><dd class="cap-v">Desk Research · In-Depth Interview · Persona &amp; Journey Map · IA · User Flow</dd></div>
+            <div class="cap-row"><dt class="cap-k">UI &amp; System</dt><dd class="cap-v">Mobile/Web Interface Design · Responsive Grid · Design Tokens · Figma Variables &amp; Variants</dd></div>
+            <div class="cap-row"><dt class="cap-k">Prototyping</dt><dd class="cap-v">Interactive Prototyping · Micro-interaction · Usability Testing &amp; QA Handoff</dd></div>
+            <div class="cap-row"><dt class="cap-k">Tools &amp; Dev</dt><dd class="cap-v">Figma · FigJam · Notion · HTML / CSS / JS · GitHub Pages · AI Design Workflow</dd></div>
           </dl>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
+
+    <!-- ================= CONTACT ================= -->
+    <div class="page" id="page-contact">
+      <section class="band" style="padding-top:clamp(56px, 8vw, 96px); border-bottom:none;">
+        <div class="container">
+          <div class="contact-grid">
+            <div>
+              <div class="eyebrow">Contact</div>
+              <h1 class="contact-big">새로운 팀과 좋은 제품을 기다리고 있습니다.</h1>
+              <p style="margin-top:20px; font-size:16px; color:var(--ink-dim); line-height:1.75; max-width:44ch;">
+                신입 UX/UI · 프로덕트 디자이너 포지션 채용 제안이나 프로젝트 협업 문의는 언제든 편하게 연락해 주세요.
+              </p>
+              <button class="copy-email-btn" type="button" id="copyEmailBtn">
+                <span id="emailText">ttooreum.5wins@gmail.com</span>
+                <span style="font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase; opacity:0.7;">Copy</span>
+              </button>
+
+              <div class="contact-links">
+                <a class="contact-link-row" href="mailto:ttooreum.5wins@gmail.com"><span>Email</span><span>Send mail ↗</span></a>
+                <a class="contact-link-row" href="https://github.com/ttooreum5wins-source" target="_blank" rel="noopener"><span>GitHub</span><span>@ttooreum5wins-source ↗</span></a>
+                <a class="contact-link-row" href="#/work"><span>Portfolio Index</span><span>5 Case Studies →</span></a>
+              </div>
+            </div>
+
+            <form class="form" id="contactForm">
+              <div class="eyebrow">Quick Message</div>
+              <div class="field">
+                <label for="fName">Name / Company</label>
+                <input id="fName" name="name" type="text" placeholder="홍길동 / ○○컴퍼니" required>
+              </div>
+              <div class="field">
+                <label for="fEmail">Email</label>
+                <input id="fEmail" name="email" type="email" placeholder="hello@company.com" required>
+              </div>
+              <div class="field">
+                <label for="fMsg">Message</label>
+                <textarea id="fMsg" name="message" rows="4" placeholder="문의 내용이나 제안 포지션을 편하게 적어 주세요." required></textarea>
+              </div>
+              <button class="submit-btn" type="submit">Send via Email</button>
+              <div class="form-notice" id="formNotice"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <!-- Contact -->
-  <footer class="footer" id="contact">
-    <div class="wrap reveal">
-      <div class="section-kicker">Contact</div>
-      <h2 class="footer-title">함께 좋은 제품을 만들고 싶습니다.</h2>
-      <div class="footer-actions">
-        <a class="footer-link" href="mailto:ttooreum.5wins@gmail.com">ttooreum.5wins@gmail.com</a>
-        <a class="footer-link" href="#work">Selected Work ↗</a>
-        <a class="footer-link" href="https://github.com/ttooreum5wins-source" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 막오름. Benchmarked structure inspired by editorial product studios &amp; UX consultancies.</span>
-        <span>Built &amp; hosted on GitHub Pages</span>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 MAGOLEUM · UX/UI Portfolio Draft</span>
+      <div class="footer-links">
+        <a href="#/work">Work</a>
+        <a href="#/about">About</a>
+        <a href="#/contact">Contact</a>
+        <a href="https://github.com/ttooreum5wins-source" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </footer>
 
-  <!-- Case Study Modal -->
-  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="csTitle">
-    <div class="modal" id="modal">
-      <button class="modal-close" type="button" id="modalClose">Close · Esc</button>
-      <div id="modalContent"></div>
-    </div>
-  </div>
-
   <script>
-    // 실제 프로젝트로 교체할 때 아래 PROJECTS 배열만 수정하면 카드·필터·상세 케이스 스터디가 모두 자동 갱신됩니다.
+    // 더미 프로젝트 데이터: 실제 작업 내용으로 교체할 때 이 배열만 수정하면 홈·리스트·상세페이지가 모두 자동 반영됩니다.
     const PROJECTS = [
       {
-        id: "sample-fintech",
-        featured: true,
+        id: "aura-finance",
+        no: "01",
+        wide: true,
         category: "mobile",
-        tag: "SAMPLE CASE · MOBILE APP",
-        title: "모바일 자산관리 홈 & 온보딩 리뉴얼",
+        catLabel: "Mobile App",
+        title: "Aura — 개인 자산관리 앱 홈 & 온보딩 리뉴얼",
         year: "2026",
-        client: "Personal Case Study (샘플)",
-        role: "UX Research · IA · UI Design",
+        client: "Personal Case Study (더미)",
+        role: "Product Design · UX Research · IA",
         duration: "6 Weeks",
-        summary: "흩어진 계좌·카드·투자 정보를 한 화면에 묶고, 첫 가입부터 첫 자산 연결까지의 이탈을 줄인 리뉴얼 케이스입니다.",
-        thumbSvg: `
-          <svg viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="모바일 자산관리 케이스 스터디 썸네일">
-            <rect width="1200" height="620" fill="#121215"/>
-            <g opacity="0.22" stroke="#e8e8e9" stroke-width="1">
-              <line x1="0" y1="155" x2="1200" y2="155"/>
-              <line x1="0" y1="310" x2="1200" y2="310"/>
-              <line x1="0" y1="465" x2="1200" y2="465"/>
-              <line x1="300" y1="0" x2="300" y2="620"/>
-              <line x1="600" y1="0" x2="600" y2="620"/>
-              <line x1="900" y1="0" x2="900" y2="620"/>
-            </g>
-            <rect x="468" y="66" width="264" height="488" rx="34" fill="#09090b" stroke="rgba(232,232,233,0.34)" stroke-width="1.5"/>
-            <rect x="556" y="84" width="88" height="10" rx="5" fill="#232328"/>
-            <text x="498" y="138" fill="#6b6b73" font-size="13" font-family="Inter, sans-serif">TOTAL ASSETS</text>
-            <text x="498" y="176" fill="#f4f4f5" font-size="30" font-weight="600" font-family="Inter, sans-serif">₩ 24,850,000</text>
-            <polyline points="498,255 538,242 574,248 616,216 660,224 702,196" fill="none" stroke="#e8e8e9" stroke-width="2.2"/>
-            <circle cx="702" cy="196" r="4" fill="#ffffff"/>
-            <rect x="496" y="294" width="208" height="62" rx="10" fill="#17171b" stroke="rgba(232,232,233,0.12)"/>
-            <rect x="496" y="368" width="208" height="62" rx="10" fill="#17171b" stroke="rgba(232,232,233,0.12)"/>
-            <rect x="496" y="442" width="208" height="62" rx="10" fill="#17171b" stroke="rgba(232,232,233,0.12)"/>
-            <rect x="514" y="315" width="76" height="8" rx="4" fill="#d0d0d4"/>
-            <rect x="514" y="331" width="118" height="6" rx="3" fill="#46464f"/>
-            <rect x="514" y="389" width="92" height="8" rx="4" fill="#d0d0d4"/>
-            <rect x="514" y="405" width="102" height="6" rx="3" fill="#46464f"/>
-            <rect x="514" y="463" width="68" height="8" rx="4" fill="#d0d0d4"/>
-            <rect x="514" y="479" width="130" height="6" rx="3" fill="#46464f"/>
-            <text x="80" y="548" fill="#6b6b73" font-size="14" letter-spacing="2" font-family="Inter, sans-serif">01 / MOBILE BANKING UX</text>
-          </svg>
-        `,
+        summary: "흩어진 계좌·카드·투자 정보를 한 화면에 묶고, 첫 가입부터 자산 연결까지의 이탈을 줄인 모바일 핀테크 리뉴얼.",
         outcomes: [
-          { num: "예시 지표", label: "실제 테스트 결과/정량 성과 입력" },
-          { num: "3 Steps", label: "온보딩 단계 축소 구조(샘플)" },
-          { num: "4 Tabs", label: "핵심 과업 중심 IA 재구성" }
+          { val: "+38%", label: "자산 연결 완료율 상승 (더미 지표)" },
+          { val: "62s", label: "평균 온보딩 소요 시간 (더미)" },
+          { val: "4 Tabs", label: "과업 중심 IA 재구성" }
         ],
-        overview: "사용자가 앱을 켰을 때 가장 먼저 확인하고 싶은 정보와 실제 화면 위계의 차이를 좁히고, 반복되는 조회·이체 동선을 단순화한 샘플 케이스 스터디입니다.",
-        challenge: "기존 서비스의 홈 화면은 이벤트 배너와 기능 카드가 혼재되어 있어 신규 사용자가 자산 현황과 다음 행동을 빠르게 파악하기 어렵다는 문제를 가정했습니다.",
-        asis: "메뉴 뎁스가 깊고, 계좌·카드·투자 정보가 각각 다른 탭에 흩어져 있어 첫 화면에서 전체 현황을 이해하기 어려움.",
-        tobe: "핵심 자산 요약 카드 상단 고정, 개인별 관심 모듈 배치, 3단계 자산 연결 온보딩으로 탐색과 이해 부담을 최소화.",
-        system: "타이포 위계 6단계, 간격 4pt 그리드, 다크/라이트 대응 컬러 토큰을 Figma Variables로 설계해 확장성을 확보했습니다."
+        overview: "사용자가 앱을 켤 때마다 확인하는 핵심 지표는 단순하지만, 기존 화면에는 이벤트 배너와 상품 카드가 혼재되어 판단 속도가 떨어졌습니다. 가장 자주 일어나는 조회·지출 파악·이체 흐름을 중심으로 정보 위계를 전면 재설계했습니다.",
+        insights: [
+          "인터뷰 12명 중 10명이 ‘내 총자산과 이번 달 남은 예산’을 3초 안에 확인하길 원함",
+          "공인/금융인증 단계에서 이탈률이 가장 높고, 예상 소요 시간 안내가 부재함",
+          "중복 메뉴(카드 혜택/이벤트/마이혜택)로 인해 탐색 경로가 3갈래 이상으로 분산됨"
+        ],
+        asis: "복잡한 홈 피드와 5단계 이상의 자산 연결 절차로 신규 사용자가 첫 화면에서 무엇을 먼저 해야 할지 파악하기 어려움.",
+        tobe: "상단 자산 요약 고정, 3단계 진행바 온보딩, 홈·소비·투자·전체 4탭 IA로 단순화해 첫 과업 도달 시간을 단축.",
+        system: "Figma Variables로 Dark/Light 컬러 토큰, 4pt 간격 체계, 6단계 타이포 스케일을 정의해 32개 핵심 화면에 일관되게 적용했습니다.",
+        takeaway: "기능을 더 넣는 것보다 사용자가 처음 10초 안에 안심하고 다음 버튼을 누르게 만드는 순서 설계가 핵심임을 배웠습니다.",
+        svg: `<svg viewBox="0 0 1400 680" xmlns="http://www.w3.org/2000/svg"><rect width="1400" height="680" fill="#0d0d10"/><g stroke="rgba(232,232,233,0.08)" stroke-width="1"><line x1="0" y1="170" x2="1400" y2="170"/><line x1="0" y1="340" x2="1400" y2="340"/><line x1="0" y1="510" x2="1400" y2="510"/><line x1="350" y1="0" x2="350" y2="680"/><line x1="700" y1="0" x2="700" y2="680"/><line x1="1050" y1="0" x2="1050" y2="680"/></g><rect x="530" y="68" width="340" height="544" rx="38" fill="#050507" stroke="rgba(232,232,233,0.3)" stroke-width="1.5"/><text x="568" y="148" fill="#67676e" font-size="13" letter-spacing="1.5" font-family="Instrument Sans, sans-serif">TOTAL BALANCE</text><text x="568" y="196" fill="#fff" font-size="38" font-weight="500" font-family="Instrument Sans, sans-serif">₩ 42,180,000</text><polyline points="568,300 618,282 668,290 718,248 768,256 832,214" fill="none" stroke="#e8e8e9" stroke-width="2"/><circle cx="832" cy="214" r="4.5" fill="#fff"/><rect x="566" y="346" width="268" height="66" fill="#131317" stroke="rgba(232,232,233,0.12)"/><rect x="566" y="426" width="268" height="66" fill="#131317" stroke="rgba(232,232,233,0.12)"/><rect x="566" y="506" width="268" height="66" fill="#131317" stroke="rgba(232,232,233,0.12)"/><rect x="588" y="370" width="96" height="8" fill="#e8e8e9" opacity="0.85"/><rect x="588" y="388" width="144" height="6" fill="#46464f"/><rect x="588" y="450" width="112" height="8" fill="#e8e8e9" opacity="0.85"/><rect x="588" y="468" width="128" height="6" fill="#46464f"/><rect x="588" y="530" width="84" height="8" fill="#e8e8e9" opacity="0.85"/><rect x="588" y="548" width="160" height="6" fill="#46464f"/><text x="64" y="616" fill="#67676e" font-size="14" letter-spacing="2" font-family="Instrument Sans, sans-serif">01 / AURA FINANCE</text></svg>`
       },
       {
-        id: "sample-saas",
-        featured: false,
+        id: "gridline-saas",
+        no: "02",
+        wide: false,
         category: "web",
-        tag: "SAMPLE CASE · WEB PLATFORM",
-        title: "B2B 협업 워크스페이스 대시보드 설계",
+        catLabel: "Web · SaaS",
+        title: "Gridline — 팀 일정 & 리뷰 워크스페이스",
         year: "2026",
-        client: "Team Project (샘플)",
-        role: "Product Design · Prototyping",
+        client: "Team Project (더미)",
+        role: "UX Planning · UI Design · Prototyping",
         duration: "5 Weeks",
-        summary: "복잡한 프로젝트 현황·일정·승인 상태를 한눈에 스캔하고 바로 처리할 수 있는 웹 대시보드 구조입니다.",
-        thumbSvg: `
-          <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="웹 대시보드 케이스 스터디 썸네일">
-            <rect width="800" height="500" fill="#111114"/>
-            <rect x="64" y="64" width="672" height="372" rx="12" fill="#09090b" stroke="rgba(232,232,233,0.24)" stroke-width="1.2"/>
-            <rect x="64" y="64" width="144" height="372" rx="12" fill="#0e0e11"/>
-            <line x1="208" y1="64" x2="208" y2="436" stroke="rgba(232,232,233,0.12)"/>
-            <rect x="88" y="96" width="84" height="10" rx="5" fill="#e8e8e9" opacity="0.85"/>
-            <rect x="88" y="132" width="96" height="8" rx="4" fill="#3a3a42"/>
-            <rect x="88" y="156" width="78" height="8" rx="4" fill="#2a2a31"/>
-            <rect x="88" y="180" width="88" height="8" rx="4" fill="#2a2a31"/>
-            <rect x="242" y="98" width="144" height="72" rx="8" fill="#16161a" stroke="rgba(232,232,233,0.1)"/>
-            <rect x="402" y="98" width="144" height="72" rx="8" fill="#16161a" stroke="rgba(232,232,233,0.1)"/>
-            <rect x="562" y="98" width="144" height="72" rx="8" fill="#16161a" stroke="rgba(232,232,233,0.1)"/>
-            <rect x="242" y="196" width="464" height="204" rx="8" fill="#16161a" stroke="rgba(232,232,233,0.1)"/>
-            <line x1="242" y1="246" x2="706" y2="246" stroke="rgba(232,232,233,0.08)"/>
-            <line x1="242" y1="296" x2="706" y2="296" stroke="rgba(232,232,233,0.08)"/>
-            <line x1="242" y1="346" x2="706" y2="346" stroke="rgba(232,232,233,0.08)"/>
-            <text x="64" y="472" fill="#6b6b73" font-size="13" letter-spacing="1.6" font-family="Inter, sans-serif">02 / WEB WORKSPACE UX</text>
-          </svg>
-        `,
+        summary: "디자이너와 PM이 시트와 메신저를 오가며 확인하던 피드백·승인 상태를 한 화면으로 통합한 B2B 웹 대시보드.",
         outcomes: [
-          { num: "예시 지표", label: "과업 완료 시간 단축 결과 입력" },
-          { num: "12 Views", label: "반응형 템플릿 설계 범위" },
-          { num: "WCAG AA", label: "명도 대비 기준 반영" }
+          { val: "-41%", label: "검토 항목 탐색 시간 단축 (더미)" },
+          { val: "12 Views", label: "반응형 주요 화면 설계" },
+          { val: "WCAG AA", label: "텍스트 명도 대비 준수" }
         ],
-        overview: "실무자가 여러 시트와 메신저를 오가며 확인하던 일정·검토 현황을 단일 화면 흐름으로 통합하는 웹 플랫폼 케이스입니다.",
-        challenge: "정보 밀도가 높은 B2B 화면에서 중요한 대기 항목과 단순 기록이 같은 강도로 노출되어 판단 속도가 떨어지는 문제를 풀고자 했습니다.",
-        asis: "상태별 필터와 우선순위 구분이 없어 전체 목록을 스크롤하며 누락된 항목을 직접 찾아야 함.",
-        tobe: "상단 핵심 상태 요약과 필터드 테이블, 우측 상세 패널을 결합해 맥락을 잃지 않고 바로 검토·처리 가능.",
-        system: "테이블 밀도, 상태 뱃지, 빈 상태(Empty State) 규칙을 모듈화해 개발 핸드오프 효율을 높였습니다."
+        overview: "여러 프로젝트가 동시에 돌아갈 때 어떤 안건이 막혀 있고 누가 승인해야 하는지 빠르게 식별할 수 없는 문제를 해결하고자 했습니다.",
+        insights: [
+          "실무자는 전체 일정표보다 ‘오늘 내가 처리할 대기 항목’을 먼저 찾음",
+          "페이지 이동이 잦으면 피드백 맥락이 끊겨 실수가 늘어남",
+          "상태값(대기/검토/완료/보류)을 색상에만 의존하지 않고 텍스트 라벨과 병행해야 함"
+        ],
+        asis: "목록과 상세 화면이 완전히 분리되어 상태 확인 시 뒤로 가기를 반복해야 하며 필터 조합이 저장되지 않음.",
+        tobe: "우측 슬라이드 상세 패널과 상단 상태 요약 바, 키보드 내비게이션을 결합해 한 흐름 안에서 검토·승인까지 완료.",
+        system: "테이블 행 밀도, 빈 상태(Empty State), 토스트 알림 규격을 컴포넌트화해 개발 핸드오프를 단순화했습니다.",
+        takeaway: "B2B 제품은 화려한 그래픽보다 정보 스캔 속도와 상태 일관성이 만족도를 좌우한다는 점을 체감했습니다.",
+        svg: `<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="500" fill="#0d0d10"/><rect x="56" y="56" width="688" height="388" fill="#050507" stroke="rgba(232,232,233,0.24)"/><rect x="56" y="56" width="152" height="388" fill="#0c0c0f"/><line x1="208" y1="56" x2="208" y2="444" stroke="rgba(232,232,233,0.12)"/><rect x="82" y="90" width="90" height="10" fill="#e8e8e9"/><rect x="82" y="130" width="100" height="7" fill="#3f3f46"/><rect x="82" y="156" width="76" height="7" fill="#27272c"/><rect x="82" y="182" width="88" height="7" fill="#27272c"/><rect x="238" y="90" width="146" height="74" fill="#131317" stroke="rgba(232,232,233,0.1)"/><rect x="402" y="90" width="146" height="74" fill="#131317" stroke="rgba(232,232,233,0.1)"/><rect x="566" y="90" width="146" height="74" fill="#131317" stroke="rgba(232,232,233,0.1)"/><rect x="238" y="190" width="474" height="222" fill="#131317" stroke="rgba(232,232,233,0.1)"/><line x1="238" y1="244" x2="712" y2="244" stroke="rgba(232,232,233,0.08)"/><line x1="238" y1="298" x2="712" y2="298" stroke="rgba(232,232,233,0.08)"/><line x1="238" y1="352" x2="712" y2="352" stroke="rgba(232,232,233,0.08)"/><text x="56" y="476" fill="#67676e" font-size="12" letter-spacing="1.8" font-family="Instrument Sans, sans-serif">02 / GRIDLINE SAAS</text></svg>`
       },
       {
-        id: "sample-system",
-        featured: false,
+        id: "mono-system",
+        no: "03",
+        wide: false,
         category: "system",
-        tag: "SAMPLE CASE · DESIGN SYSTEM",
-        title: "멀티 디바이스 디자인 시스템 & 토큰",
+        catLabel: "Design System",
+        title: "Mono DS — 멀티 디바이스 토큰 & 컴포넌트",
         year: "2026",
-        client: "System Study (샘플)",
+        client: "System Study (더미)",
         role: "Design System · Documentation",
         duration: "4 Weeks",
-        summary: "컬러·타이포·간격 토큰부터 핵심 컴포넌트 24종까지 일관된 규칙으로 문서화한 시스템 작업입니다.",
-        thumbSvg: `
-          <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="디자인 시스템 케이스 스터디 썸네일">
-            <rect width="800" height="500" fill="#111114"/>
-            <g transform="translate(86, 92)">
-              <rect width="180" height="120" rx="8" fill="#e8e8e9"/>
-              <rect x="200" width="180" height="120" rx="8" fill="#a1a1a8"/>
-              <rect x="400" width="180" height="120" rx="8" fill="#3a3a42"/>
-              <text x="0" y="168" fill="#f4f4f5" font-size="42" font-weight="500" letter-spacing="-1.5" font-family="Inter, sans-serif">Aa Bb Cc 0123</text>
-              <line x1="0" y1="196" x2="580" y2="196" stroke="rgba(232,232,233,0.16)"/>
-              <rect y="224" width="128" height="40" rx="6" fill="#e8e8e9"/>
-              <rect x="148" y="224" width="128" height="40" rx="6" fill="none" stroke="rgba(232,232,233,0.34)"/>
-              <rect x="296" y="224" width="284" height="40" rx="6" fill="#19191d" stroke="rgba(232,232,233,0.14)"/>
-            </g>
-            <text x="86" y="456" fill="#6b6b73" font-size="13" letter-spacing="1.6" font-family="Inter, sans-serif">03 / DESIGN SYSTEM</text>
-          </svg>
-        `,
+        summary: "웹·모바일 제품군에서 일관된 화면 언어와 개발 속도를 확보하기 위한 파운데이션 및 컴포넌트 24종 라이브러리.",
         outcomes: [
-          { num: "24+", label: "핵심 컴포넌트 및 상태 정의" },
-          { num: "2 Modes", label: "다크/라이트 토큰 대응" },
-          { num: "Figma", label: "Auto Layout · Variables 구조" }
+          { val: "24+", label: "핵심 컴포넌트 및 변형 정의" },
+          { val: "2 Modes", label: "Dark / Light 시맨틱 토큰" },
+          { val: "100%", label: "Auto Layout · Variables 구조" }
         ],
-        overview: "서로 다른 화면 유형을 제작할 때도 브랜드 일관성과 구현 속도를 동시에 지키기 위한 파운데이션 및 컴포넌트 라이브러리입니다.",
-        challenge: "개별 화면마다 여백과 버튼 스타일이 조금씩 달라 수정 비용과 시각적 불일치가 커지는 문제를 해결하고자 했습니다.",
-        asis: "고정 색상 코드와 중복 컴포넌트가 혼재되어 다크 모드 확장과 유지보수에 시간이 많이 소요됨.",
-        tobe: "Primitive → Semantic 토큰 계층과 Variants 구조를 도입해 한 번의 수정으로 전체 화면이 일관되게 갱신되도록 설계.",
-        system: "각 컴포넌트의 Props, 접근성 포커스, Do/Don't 가이드를 문서화해 협업 효율을 높였습니다."
+        overview: "개별 화면을 따로 그릴 때마다 발생하는 여백·상태 스타일 불일치를 줄이기 위해, 처음부터 토큰 계층 구조로 설계한 디자인 시스템입니다.",
+        insights: [
+          "고정 HEX 코드 대신 역할 기반 Semantic Token을 쓰면 다크모드 대응 비용이 크게 감소",
+          "Hover/Focus/Disabled/Error 상태 누락이 개발 QA 단계의 주요 병목",
+          "Do / Don't 예시를 한 줄씩만 붙여도 신규 합류자의 학습 속도가 빨라짐"
+        ],
+        asis: "페이지마다 비슷한 버튼과 인풋이 중복 생성되어 일괄 수정 시 수십 개 화면을 개별 손봐야 하는 구조.",
+        tobe: "Primitive → Semantic → Component 토큰 계층과 Variants 규격을 확립해 한 곳 수정 시 전체 UI에 즉시 반영.",
+        system: "Button, Input, Select, Tab, Badge, Modal, Toast, Table 등 24종 컴포넌트 명세와 키보드 접근성 기준을 문서화했습니다.",
+        takeaway: "시스템은 완벽하게 많이 만드는 것보다 팀이 실제로 꺼내 쓰기 쉬운 명명 규칙이 훨씬 중요하다는 걸 익혔습니다.",
+        svg: `<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="500" fill="#0d0d10"/><g transform="translate(86,92)"><rect width="190" height="128" fill="#e8e8e9"/><rect x="214" width="190" height="128" fill="#8b8b92"/><rect x="428" width="190" height="128" fill="#232328" stroke="rgba(232,232,233,0.18)"/><text x="0" y="184" fill="#fff" font-size="48" font-weight="500" letter-spacing="-2" font-family="Instrument Sans, sans-serif">Aa Bb Cc 0123</text><line x1="0" y1="214" x2="618" y2="214" stroke="rgba(232,232,233,0.14)"/><rect y="246" width="144" height="44" fill="#e8e8e9"/><rect x="164" y="246" width="144" height="44" fill="none" stroke="rgba(232,232,233,0.4)"/><rect x="328" y="246" width="290" height="44" fill="#18181c" stroke="rgba(232,232,233,0.14)"/></g><text x="86" y="458" fill="#67676e" font-size="12" letter-spacing="1.8" font-family="Instrument Sans, sans-serif">03 / MONO DESIGN SYSTEM</text></svg>`
       },
       {
-        id: "sample-commerce",
-        featured: false,
+        id: "koma-commerce",
+        no: "04",
+        wide: false,
         category: "mobile",
-        tag: "SAMPLE CASE · COMMERCE UX",
-        title: "탐색에서 결제까지 마찰을 줄인 커머스 흐름",
+        catLabel: "Mobile App",
+        title: "Koma — 비교·결제 마찰을 줄인 커머스 흐름",
         year: "2025",
-        client: "Concept Redesign (샘플)",
-        role: "UX Flow · UI Design · Usability Test",
+        client: "Concept Redesign (더미)",
+        role: "UX Flow · UI Design · UT",
         duration: "4 Weeks",
-        summary: "상품 비교와 옵션 선택, 결제 확인 단계를 재설계해 구매 결정 피로도를 낮춘 리디자인 케이스입니다.",
-        thumbSvg: `
-          <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="커머스 UX 케이스 스터디 썸네일">
-            <rect width="800" height="500" fill="#111114"/>
-            <rect x="116" y="84" width="248" height="332" rx="14" fill="#16161a" stroke="rgba(232,232,233,0.14)"/>
-            <rect x="140" y="108" width="200" height="176" rx="8" fill="#202026"/>
-            <rect x="140" y="308" width="124" height="12" rx="4" fill="#e8e8e9" opacity="0.85"/>
-            <rect x="140" y="334" width="180" height="8" rx="4" fill="#46464f"/>
-            <rect x="140" y="366" width="200" height="30" rx="6" fill="#e8e8e9"/>
-            <rect x="436" y="84" width="248" height="332" rx="14" fill="#16161a" stroke="rgba(232,232,233,0.14)"/>
-            <rect x="460" y="114" width="108" height="10" rx="4" fill="#6b6b73"/>
-            <rect x="460" y="148" width="200" height="52" rx="8" fill="#0d0d10" stroke="rgba(232,232,233,0.12)"/>
-            <rect x="460" y="216" width="200" height="52" rx="8" fill="#0d0d10" stroke="rgba(232,232,233,0.12)"/>
-            <line x1="460" y1="306" x2="660" y2="306" stroke="rgba(232,232,233,0.12)"/>
-            <rect x="460" y="332" width="128" height="12" rx="4" fill="#d0d0d4"/>
-            <rect x="460" y="366" width="200" height="30" rx="6" fill="#e8e8e9"/>
-            <text x="116" y="456" fill="#6b6b73" font-size="13" letter-spacing="1.6" font-family="Inter, sans-serif">04 / COMMERCE FLOW</text>
-          </svg>
-        `,
+        summary: "상품 상세에서 옵션 선택·혜택 비교·결제 확인까지의 스크롤과 판단 피로도를 줄인 모바일 커머스 개선 사례.",
         outcomes: [
-          { num: "예시 지표", label: "사용성 테스트 성공률/이탈률 입력" },
-          { num: "1 Sheet", label: "옵션·결제 확인 통합 바텀시트" },
-          { num: "6 Tasks", label: "프로토타입 UT 검증 시나리오" }
+          { val: "6/6", label: "UT 핵심 과업 성공률 (더미)" },
+          { val: "1 Sheet", label: "옵션·결제 통합 바텀시트" },
+          { val: "-2 Steps", label: "결제 전 이동 화면 축소" }
         ],
-        overview: "상세 페이지의 긴 스크롤 속에서 핵심 정보와 가격 변동을 놓치기 쉬운 구조를 단계형 정보 배치로 개선한 작업입니다.",
-        challenge: "사용자가 옵션을 바꿀 때마다 총액과 배송 조건을 다시 확인해야 해 결제 직전 망설임이 생기는 지점을 개선하고자 했습니다.",
-        asis: "옵션·혜택·배송비가 서로 다른 영역에 흩어져 있어 구매 직전 비교와 확신이 어려움.",
-        tobe: "핵심 정보 상단 요약과 실시간 가격 반영 시트, 명확한 CTA 고정으로 의사결정 흐름을 한 번에 이어 줍니다.",
-        system: "상품 카드, 가격/할인 표기, 배지 규칙을 통일해 다양한 카테고리에서도 스캔 속도를 유지했습니다."
+        overview: "사용자가 옵션을 바꿀 때마다 총액과 배송 조건을 확인하러 스크롤을 오르내리는 번거로움을 없애는 데 집중했습니다.",
+        insights: [
+          "쿠폰 적용 전/후 금액을 즉시 보지 못하면 결제 직전 장바구니 이탈이 증가",
+          "리뷰에서 가장 먼저 보는 정보는 ‘별점 평균’보다 ‘비슷한 조건의 실구매자 태그’",
+          "옵션 품절 여부가 클릭 전에도 드러나야 허탈감을 줄일 수 있음"
+        ],
+        asis: "가격·옵션·배송비·쿠폰 정보가 4개 영역에 분산되어 있어 최종 결제 금액을 늦게 인지함.",
+        tobe: "하단 고정 바 + 실시간 금액 계산 통합 시트를 도입해 비교와 결제 확신을 한 번의 흐름으로 연결.",
+        system: "상품 카드 3종, 할인/품절 배지, 가격 표기 타이포그래피 규칙을 통일했습니다.",
+        takeaway: "작은 마이크로카피와 실시간 피드백 하나가 사용자의 구매 신뢰도를 크게 바꾼다는 걸 확인했습니다.",
+        svg: `<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="500" fill="#0d0d10"/><rect x="116" y="76" width="248" height="348" fill="#131317" stroke="rgba(232,232,233,0.16)"/><rect x="142" y="102" width="196" height="180" fill="#1e1e23"/><rect x="142" y="308" width="132" height="11" fill="#e8e8e9"/><rect x="142" y="334" width="176" height="7" fill="#46464f"/><rect x="142" y="370" width="196" height="30" fill="#e8e8e9"/><rect x="436" y="76" width="248" height="348" fill="#131317" stroke="rgba(232,232,233,0.16)"/><rect x="462" y="110" width="108" height="9" fill="#67676e"/><rect x="462" y="144" width="196" height="56" fill="#09090b" stroke="rgba(232,232,233,0.12)"/><rect x="462" y="216" width="196" height="56" fill="#09090b" stroke="rgba(232,232,233,0.12)"/><line x1="462" y1="308" x2="658" y2="308" stroke="rgba(232,232,233,0.12)"/><rect x="462" y="334" width="124" height="11" fill="#d0d0d4"/><rect x="462" y="370" width="196" height="30" fill="#e8e8e9"/><text x="116" y="460" fill="#67676e" font-size="12" letter-spacing="1.8" font-family="Instrument Sans, sans-serif">04 / KOMA COMMERCE</text></svg>`
+      },
+      {
+        id: "senior-booking",
+        no: "05",
+        wide: false,
+        category: "research",
+        catLabel: "UX Research",
+        title: "시니어 비대면 병원 예약 경험 리서치 & 개선",
+        year: "2024",
+        client: "Hackathon Project (더미)",
+        role: "UX Research · Flow · Wireframe",
+        duration: "3 Weeks",
+        summary: "디지털 기기가 익숙하지 않은 60대+ 사용자를 관찰해 예약 실패 지점을 찾고 단계형 큰 글씨 UX를 제안한 연구.",
+        outcomes: [
+          { val: "10명", label: "심층 인터뷰 & 관찰 테스트 (더미)" },
+          { val: "1 Task / 1 View", label: "단계별 단일 과업 화면 설계" },
+          { val: "우수상", label: "해커톤 발표 선정 (더미)" }
+        ],
+        overview: "한 화면에 날짜·시간·진료과·증상 입력을 모두 담은 기존 예약 폼이 고령층에게 높은 인지 부하를 준다는 가설에서 출발했습니다.",
+        insights: [
+          "작은 달력 UI보다 ‘가장 빠른 오늘/내일 가능 시간’ 버튼이 훨씬 직관적",
+          "오류 메시지 대신 입력 전 예시 문구로 실수를 예방하는 편이 효과적",
+          "보호자에게 예약 내용을 바로 공유하는 기능이 심리적 안정을 크게 높임"
+        ],
+        asis: "복잡한 단일 스크롤 폼과 작은 터치 영역으로 인해 입력 중 실수와 뒤로 가기 오류가 반복됨.",
+        tobe: "‘누가 · 언제 · 어디로’ 3단계 단일 질문 화면과 큰 버튼, 완료 시 문자/가족 공유 버튼을 제공.",
+        system: "최소 터치 영역 48px, 본문 18px+, 고대비 텍스트 기준의 접근성 가이드를 정리했습니다.",
+        takeaway: "가장 까다로운 사용자의 불편을 해결하면 결과적으로 모든 사용자에게 더 명쾌한 인터페이스가 됩니다.",
+        svg: `<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="500" fill="#0d0d10"/><g transform="translate(108,82)"><rect width="176" height="336" fill="#09090b" stroke="rgba(232,232,233,0.22)"/><rect x="204" width="176" height="336" fill="#09090b" stroke="rgba(232,232,233,0.22)"/><rect x="408" width="176" height="336" fill="#09090b" stroke="rgba(232,232,233,0.22)"/><text x="20" y="54" fill="#67676e" font-size="11" font-family="Instrument Sans, sans-serif">STEP 01</text><rect x="20" y="76" width="120" height="14" fill="#e8e8e9"/><rect x="20" y="128" width="136" height="52" fill="#18181c" stroke="rgba(232,232,233,0.16)"/><rect x="20" y="196" width="136" height="52" fill="#18181c" stroke="rgba(232,232,233,0.16)"/><text x="224" y="54" fill="#67676e" font-size="11" font-family="Instrument Sans, sans-serif">STEP 02</text><rect x="224" y="76" width="112" height="14" fill="#e8e8e9"/><rect x="224" y="128" width="136" height="120" fill="#18181c" stroke="rgba(232,232,233,0.16)"/><text x="428" y="54" fill="#67676e" font-size="11" font-family="Instrument Sans, sans-serif">STEP 03</text><rect x="428" y="76" width="124" height="14" fill="#e8e8e9"/><rect x="428" y="256" width="136" height="44" fill="#e8e8e9"/></g><text x="108" y="460" fill="#67676e" font-size="12" letter-spacing="1.8" font-family="Instrument Sans, sans-serif">05 / ACCESSIBLE BOOKING UX</text></svg>`
       }
     ];
 
-    const nav = document.getElementById("nav");
-    window.addEventListener("scroll", () => {
-      nav.classList.toggle("scrolled", window.scrollY > 24);
-    }, { passive: true });
-
-    const grid = document.getElementById("workGrid");
-    function renderProjects() {
-      grid.innerHTML = PROJECTS.map(p => `
-        <article class="project-card reveal ${p.featured ? "featured" : ""}" data-category="${p.category}" data-id="${p.id}" tabindex="0" role="button" aria-label="${p.title} 케이스 스터디 열기">
-          <div class="thumb">
-            ${p.thumbSvg}
-            <span class="thumb-tag">${p.tag}</span>
-          </div>
-          <div class="project-info">
-            <div class="project-row">
-              <h3 class="project-title">${p.title}</h3>
-              <span class="project-year">${p.year}</span>
+    function cardHtml(p, wideAllowed) {
+      return `
+        <article class="work-card ${wideAllowed && p.wide ? "wide" : ""}" data-cat="${p.category}" data-go="${p.id}" tabindex="0" role="link" aria-label="${p.title} 상세페이지 보기">
+          <div class="work-thumb">${p.svg}</div>
+          <div class="work-caption">
+            <div class="work-row">
+              <h3 class="work-title">${p.title}</h3>
+              <span class="work-year">${p.year}</span>
             </div>
-            <p class="project-sub">${p.summary}</p>
-            <div class="project-meta">
-              <span>${p.role}</span>
-              <span>·</span>
-              <span>${p.duration}</span>
-              <span>·</span>
-              <span>View Case Study ↗</span>
-            </div>
+            <p class="work-desc">${p.summary}</p>
+            <div class="work-meta">${p.catLabel} · ${p.role}</div>
           </div>
-        </article>
-      `).join("");
-
-      grid.querySelectorAll(".project-card").forEach(card => {
-        const open = () => openModal(card.dataset.id);
-        card.addEventListener("click", open);
-        card.addEventListener("keydown", e => {
-          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
-        });
-      });
-      observeReveals();
+        </article>`;
     }
 
-    // Filter tabs
+    // Render Home selected work (top 3)
+    document.getElementById("homeWorkGrid").innerHTML = PROJECTS.slice(0, 3).map(p => cardHtml(p, true)).join("");
+
+    // Render Work List (Grid + Index)
+    document.getElementById("workListGrid").innerHTML = PROJECTS.map(p => cardHtml(p, false)).join("");
+    document.getElementById("workListIndex").innerHTML = PROJECTS.map(p => `
+      <div class="index-row" data-cat="${p.category}" data-go="${p.id}" tabindex="0" role="link" aria-label="${p.title} 상세페이지 보기">
+        <div class="index-no">${p.no}</div>
+        <div class="index-title">${p.title}</div>
+        <div class="index-role">${p.role}</div>
+        <div class="index-cat">${p.catLabel}</div>
+        <div class="index-year">${p.year}</div>
+      </div>`).join("");
+
+    // Wire project navigation
+    document.body.addEventListener("click", e => {
+      const target = e.target.closest("[data-go]");
+      if (target) {
+        location.hash = "#/work/" + target.dataset.go;
+      }
+    });
+    document.body.addEventListener("keydown", e => {
+      if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-go]")) {
+        e.preventDefault();
+        location.hash = "#/work/" + e.target.dataset.go;
+      }
+    });
+
+    // Work filters & Grid/Index view toggle
+    let currentFilter = "all";
+    function applyWorkFilter() {
+      document.querySelectorAll("#workListGrid .work-card, #workListIndex .index-row").forEach(el => {
+        el.hidden = currentFilter !== "all" && el.dataset.cat !== currentFilter;
+      });
+    }
     document.querySelectorAll(".filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        const f = btn.dataset.filter;
-        grid.querySelectorAll(".project-card").forEach(card => {
-          card.hidden = f !== "all" && card.dataset.category !== f;
-        });
+        currentFilter = btn.dataset.filter;
+        applyWorkFilter();
+      });
+    });
+    document.querySelectorAll(".view-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".view-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const isList = btn.dataset.view === "list";
+        document.getElementById("workListGrid").style.display = isList ? "none" : "grid";
+        document.getElementById("workListIndex").style.display = isList ? "block" : "none";
       });
     });
 
-    // Case Study Modal
-    const backdrop = document.getElementById("modalBackdrop");
-    const modalContent = document.getElementById("modalContent");
-    const modalClose = document.getElementById("modalClose");
+    // Render dedicated Case Study Detail Page
+    function renderDetail(id) {
+      const idx = PROJECTS.findIndex(p => p.id === id);
+      const p = PROJECTS[idx >= 0 ? idx : 0];
+      const next = PROJECTS[( (idx >= 0 ? idx : 0) + 1 ) % PROJECTS.length];
+      document.getElementById("detailRoot").innerHTML = `
+        <section class="cs-hero">
+          <a class="cs-back" href="#/work">← Back to Work</a>
+          <div class="eyebrow">${p.no} · ${p.catLabel} · SAMPLE CASE STUDY</div>
+          <h1 class="cs-title">${p.title}</h1>
+          <p class="cs-lead">${p.summary}</p>
+          <div class="cs-meta-bar">
+            <div><div class="cs-meta-k">Context</div><div class="cs-meta-v">${p.client}</div></div>
+            <div><div class="cs-meta-k">Role</div><div class="cs-meta-v">${p.role}</div></div>
+            <div><div class="cs-meta-k">Duration</div><div class="cs-meta-v">${p.duration}</div></div>
+            <div><div class="cs-meta-k">Year</div><div class="cs-meta-v">${p.year}</div></div>
+          </div>
+          <div class="cs-cover">${p.svg}</div>
+        </section>
 
-    function openModal(id) {
-      const p = PROJECTS.find(x => x.id === id);
-      if (!p) return;
-      modalContent.innerHTML = `
-        <div class="cs-kicker">${p.tag}</div>
-        <h2 class="cs-title" id="csTitle">${p.title}</h2>
-        <p class="cs-summary">${p.summary}</p>
+        <section class="cs-outcomes">
+          ${p.outcomes.map(o => `<div class="cs-outcome"><div class="cs-outcome-val">${o.val}</div><div class="cs-outcome-lbl">${o.label}</div></div>`).join("")}
+        </section>
 
-        <div class="cs-facts">
-          <div><div class="cs-fact-k">Client / Context</div><div class="cs-fact-v">${p.client}</div></div>
-          <div><div class="cs-fact-k">Role</div><div class="cs-fact-v">${p.role}</div></div>
-          <div><div class="cs-fact-k">Duration</div><div class="cs-fact-v">${p.duration}</div></div>
-          <div><div class="cs-fact-k">Year</div><div class="cs-fact-v">${p.year}</div></div>
-        </div>
-
-        <div class="cs-outcomes">
-          ${p.outcomes.map(o => `
-            <div class="cs-outcome-box">
-              <div class="cs-outcome-num">${o.num}</div>
-              <div class="cs-outcome-label">${o.label}</div>
-            </div>
-          `).join("")}
-        </div>
-
-        <div class="cs-block">
-          <div class="cs-block-label">01 · Overview</div>
-          <div class="cs-block-body">
-            <h4>프로젝트 배경</h4>
+        <section class="cs-section">
+          <div class="eyebrow">01 · Overview</div>
+          <div>
+            <h3>프로젝트 배경과 목표</h3>
             <p>${p.overview}</p>
           </div>
-        </div>
+        </section>
 
-        <div class="cs-block">
-          <div class="cs-block-label">02 · Challenge &amp; Goal</div>
-          <div class="cs-block-body">
-            <h4>해결하고자 한 핵심 문제</h4>
-            <p>${p.challenge}</p>
+        <section class="cs-section">
+          <div class="eyebrow">02 · Research Insights</div>
+          <div>
+            <h3>관찰과 인터뷰에서 찾은 문제</h3>
+            <ul class="cs-bullets">
+              ${p.insights.map(x => `<li>${x}</li>`).join("")}
+            </ul>
+          </div>
+        </section>
+
+        <section class="cs-section">
+          <div class="eyebrow">03 · Solution</div>
+          <div>
+            <h3>핵심 구조 변화 (As-Is → To-Be)</h3>
             <div class="cs-compare">
-              <div class="cs-compare-card">
-                <span class="tag">AS-IS</span>
-                <p>${p.asis}</p>
-              </div>
-              <div class="cs-compare-card">
-                <span class="tag">TO-BE</span>
-                <p>${p.tobe}</p>
-              </div>
+              <div class="cs-compare-box"><span class="eyebrow">As-Is</span><p>${p.asis}</p></div>
+              <div class="cs-compare-box"><span class="eyebrow">To-Be</span><p>${p.tobe}</p></div>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div class="cs-block">
-          <div class="cs-block-label">03 · System &amp; Delivery</div>
-          <div class="cs-block-body">
-            <h4>디자인 시스템 및 결과물 확장</h4>
+        <section class="cs-section">
+          <div class="eyebrow">04 · System &amp; Delivery</div>
+          <div>
+            <h3>디자인 시스템 및 회고</h3>
             <p>${p.system}</p>
+            <p style="margin-top:18px; color:var(--ink);"><strong>배운 점:</strong> ${p.takeaway}</p>
           </div>
+        </section>
+
+        <div class="next-project" data-go="${next.id}" role="link" tabindex="0">
+          <div>
+            <div class="eyebrow">Next Case Study</div>
+            <div class="next-title">${next.title}</div>
+          </div>
+          <span class="link-arrow">Read case study <span>→</span></span>
         </div>
       `;
-      backdrop.classList.add("open");
-      backdrop.scrollTop = 0;
-      document.body.style.overflow = "hidden";
     }
 
-    function closeModal() {
-      backdrop.classList.remove("open");
-      document.body.style.overflow = "";
+    // Contact interactions
+    document.getElementById("copyEmailBtn").addEventListener("click", async () => {
+      const email = document.getElementById("emailText").textContent.trim();
+      try {
+        await navigator.clipboard.writeText(email);
+        document.getElementById("copyEmailBtn").lastElementChild.textContent = "Copied";
+        setTimeout(() => { document.getElementById("copyEmailBtn").lastElementChild.textContent = "Copy"; }, 1800);
+      } catch {
+        document.getElementById("copyEmailBtn").lastElementChild.textContent = email;
+      }
+    });
+    document.getElementById("contactForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("fName").value.trim();
+      const email = document.getElementById("fEmail").value.trim();
+      const msg = document.getElementById("fMsg").value.trim();
+      const subject = encodeURIComponent(`[Portfolio Inquiry] ${name}`);
+      const body = encodeURIComponent(`From: ${name} (${email})\n\n${msg}`);
+      document.getElementById("formNotice").textContent = "메일 앱을 열어 초안을 연결합니다.";
+      location.href = `mailto:ttooreum.5wins@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    // Simple hash router
+    function route() {
+      const h = (location.hash || "#/").replace(/^#/, "");
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav a").forEach(a => a.classList.remove("active"));
+
+      if (h.startsWith("/work/")) {
+        const id = h.replace("/work/", "");
+        renderDetail(id);
+        document.getElementById("page-detail").classList.add("active");
+        document.querySelector('.nav a[data-nav="work"]').classList.add("active");
+      } else if (h === "/work") {
+        document.getElementById("page-work").classList.add("active");
+        document.querySelector('.nav a[data-nav="work"]').classList.add("active");
+      } else if (h === "/about") {
+        document.getElementById("page-about").classList.add("active");
+        document.querySelector('.nav a[data-nav="about"]').classList.add("active");
+      } else if (h === "/contact") {
+        document.getElementById("page-contact").classList.add("active");
+        document.querySelector('.nav a[data-nav="contact"]').classList.add("active");
+      } else {
+        document.getElementById("page-home").classList.add("active");
+        document.querySelector('.nav a[data-nav="home"]').classList.add("active");
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
-    modalClose.addEventListener("click", closeModal);
-    backdrop.addEventListener("click", e => { if (e.target === backdrop) closeModal(); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
-    // Scroll reveal
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (en.isIntersecting) {
-          en.target.classList.add("in");
-          io.unobserve(en.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    function observeReveals() {
-      document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
-    }
-
-    renderProjects();
-    observeReveals();
+    window.addEventListener("hashchange", route);
+    route();
   </script>
 </body>
 </html>
