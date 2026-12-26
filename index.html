@@ -1400,6 +1400,7 @@ html.content-motion #page-detail.active{animation:none}
 </section>
             <div class="work" id="portfolio-chapters" aria-label="포트폴리오 섹션">
               <div class="voyage-dock" aria-hidden="true"><div class="voyage-stage">
+                <canvas class="voyage-idle-accent"></canvas>
                 <canvas class="voyage-mesh"></canvas>
                 <canvas class="voyage-mesh-safe"></canvas>
                 <canvas class="voyage-planet"></canvas>
@@ -2017,6 +2018,24 @@ function createCircuitSpace(canvas){
  let w=0,h=0,paintH=0,oldTravel=NaN,oldWave=NaN,speed=0,direction=1,oldRig=0,foreground=null,frontContext=null;
  return {
   idleAnchors:(w,h,travel=0)=>anchors.map(s=>projectStar(s,w,h,travel)),
+  accentAnchors:(w,h,project,upperSky=false)=>{
+   const targets=upperSky?[[.74,.13],[.14,.23],[.36,.15],[.87,.31],[.55,.29]]:
+    [[.76,.13],[.14,.34],[.65,.27],[.89,.59],[.25,.76]];
+   const candidates=points.map(s=>({p:project(s),s})).filter(({p,s})=>
+    p.x>14&&p.x<w-14&&p.y>14&&p.y<h-14&&p.z>.31&&p.z<(s.deep?3.28:2.77));
+   const used=new Set();
+   return targets.map(([u,v])=>{
+    let best=null,score=Infinity;
+    for(const item of candidates){
+     if(used.has(item))continue;
+     const {p,s}=item;
+     const rank=Math.hypot(p.x/w-u,p.y/h-v)+(1-Math.min(1,s.amp))*.046;
+     if(rank<score){best=item;score=rank;}
+    }
+    if(best)used.add(best);
+    return best?.p??null;
+   });
+  },
   paint(width,height,raw,lightProgress,weak,dt,reset,entranceTravel,rig){
    if(!width||!height)return null;
    const nav=weak?0:unit(raw/.735);
@@ -2184,25 +2203,28 @@ window.createCircuitSpace=createCircuitSpace;
 'use strict';
 const clamp=v=>Math.max(0,Math.min(1,v));
 const smooth=v=>{v=clamp(v);return v*v*(3-2*v);};
+// Both Home and the docked chapters use this idle-only score.
+// Space the streaks apart and place glints in the gaps, never on top of a streak.
+const idleCycle=19.6;
 const routes=[
  {at:.12,duration:.79,x:.92,y:.095,dx:-.87,dy:.48,span:.28},
- {at:7.35,duration:.69,x:.055,y:.37,dx:.74,dy:.67,span:.23},
- {at:15.8,duration:.86,x:.94,y:.725,dx:-.81,dy:.59,span:.28},
- {at:23.2,duration:.72,x:.19,y:.095,dx:.88,dy:.46,span:.24}
+ {at:4.72,duration:.69,x:.055,y:.37,dx:.74,dy:.67,span:.23},
+ {at:9.85,duration:.86,x:.94,y:.725,dx:-.81,dy:.59,span:.28},
+ {at:14.46,duration:.72,x:.19,y:.095,dx:.88,dy:.46,span:.24}
 ];
-// A few separated stars answer one another in short clusters. Start offsets
-// are longer than a frame but short enough to let two or three peaks overlap.
 const winks=[
- {at:1.68,duration:.70,stars:[2,0,4],ray:1},
- {at:4.35,duration:.59,stars:[0,3],ray:0},
- {at:6.14,duration:.72,stars:[3,1,2],ray:1},
- {at:9.76,duration:.61,stars:[1,4],ray:1},
- {at:12.42,duration:.72,stars:[4,2,0],ray:0},
- {at:14.3,duration:.60,stars:[2,3],ray:1},
- {at:17.94,duration:.73,stars:[0,1,4],ray:1},
- {at:20.71,duration:.60,stars:[4,2],ray:0},
- {at:25.56,duration:.72,stars:[3,1,0],ray:1},
- {at:28.78,duration:.64,stars:[1,2],ray:0}
+ {at:1.1,duration:.70,stars:[2,0,4],ray:1},
+ {at:2.65,duration:.59,stars:[0,3],ray:0},
+ {at:4.03,duration:.64,stars:[3,1,2],ray:1},
+ {at:5.62,duration:.61,stars:[1,4],ray:1},
+ {at:7.15,duration:.72,stars:[4,2,0],ray:0},
+ {at:8.9,duration:.60,stars:[2,3],ray:1},
+ {at:10.85,duration:.73,stars:[0,1,4],ray:1},
+ {at:12.15,duration:.60,stars:[4,2],ray:0},
+ {at:13.68,duration:.72,stars:[3,1,0],ray:1},
+ {at:15.35,duration:.64,stars:[1,2],ray:0},
+ {at:16.9,duration:.68,stars:[2,4,1],ray:1},
+ {at:18.82,duration:.64,stars:[3,0],ray:0}
 ];
 const offsets=[0,.064,.115],intensities=[.97,.83,.72];
 function glint(ctx,x,y,q,event){
@@ -2240,7 +2262,7 @@ window.createCircuitMeteor=canvas=>{
    canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
    ctx.setTransform(d,0,0,d,0,0);hadAccent=false;
   }
-  const now=seconds%31.25;
+  const now=seconds%idleCycle;
   const event=active?routes.find(r=>now>=r.at&&now<r.at+r.duration):null;
   const wink=active&&!event&&positions?winks.find(r=>now>=r.at&&now<r.at+r.duration):null;
   if(!event&&!wink){if(hadAccent)ctx.clearRect(0,0,w,h);hadAccent=false;return none;}
@@ -3867,6 +3889,7 @@ function startReturn(trip=null,header=false){
  if(!universe?.space||!track||!layer)return;
  const planetStage=window.createVoyagePlanet?.(layer.querySelector('.voyage-planet'));
  const foreground=layer.querySelector('.voyage-foreground');
+ const accents=window.createCircuitMeteor?.(layer.querySelector('.voyage-idle-accent'));
  const diagnostics=new URLSearchParams(location.search).has('motion-check');
  let diagnosticFrame=null,lastWorld=null;
  const bodies=[...layer.querySelectorAll('.voyage-body')];
@@ -3883,7 +3906,7 @@ function startReturn(trip=null,header=false){
  const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
  const lerp=(a,b,t)=>a+(b-a)*t;
  const ease=v=>{const t=clamp(v);return t*t*(3-2*t);};
- let w=0,h=0,raf=0,launch=null,launchTint=null,throughPose=null,accentFrame=0,accentLast=0,skyZ=universe.departure,paintedAt=0,wakeTimer=0;
+ let w=0,h=0,raf=0,launch=null,launchTint=null,throughPose=null,accentFrame=0,accentLast=0,accentDock=null,accentStart=0,accentPoints=[],accentSize="",skyZ=universe.departure,paintedAt=0,wakeTimer=0;
  let flow=null;
  function scrollWake(now,delta,dt,phase){
    const moving=Math.abs(delta)>.0005,dir=Math.sign(delta);
@@ -3902,15 +3925,41 @@ function startReturn(trip=null,header=false){
    const wake=world.flightWake(flow.dir>0?phase:1-phase);
    return {gain,energy:wake.energy*gain,spill:wake.spill*gain,dir:flow.dir};
  }
+ // Share the Home effect renderer, not its canvas or wall clock.
+ // Require an actual dock; a held partial drag is not an idle section.
+ function stopAccents(){
+   if(accentFrame)cancelAnimationFrame(accentFrame);
+   accentFrame=0;
+   if(accentDock===null)return;
+   accentDock=null;accentSize='';accentPoints=[];accentLast=0;
+   accents?.(w,h,0,false);
+   delete layer.dataset.idleAccent;
+ }
  function accentLoop(now){
    accentFrame=0;
-   if(document.hidden||reduced.matches||!track.classList.contains('work-active')||track.dataset.returning==='true')return;
-   const idle=layer.dataset.phase==='idle';
-   if(now-accentLast>34){
+   if(accentDock===null||document.hidden||reduced.matches||!track.classList.contains('work-active')||
+     track.dataset.returning==='true'||port.dataset.sliding!==undefined||port.dataset.touchHeld!==undefined){
+     stopAccents();return;
+   }
+   if(now-accentLast>=30){
      accentLast=now;
-     universe.meteor?.(w,h,now/1000,idle,(x,y)=>universe.space.idleAnchors(x,y,skyZ));
+     const state=accents(w,h,(now-accentStart)/1000,true,()=>accentPoints);
+     if(state.meteor)layer.dataset.idleAccent='meteor';
+     else if(state.twinkle)layer.dataset.idleAccent='twinkle';
+     else delete layer.dataset.idleAccent;
    }
    accentFrame=requestAnimationFrame(accentLoop);
+ }
+ function syncAccents(index,now,camera){
+   if(!accents||index===null||document.hidden||track.dataset.returning==='true'||
+     track.dataset.release==='locked'||port.dataset.touchHeld!==undefined){stopAccents();return;}
+   const key=w+'x'+h;
+   if(accentDock!==index||accentSize!==key){
+     if(accentDock!==index){stopAccents();accentStart=now;accentDock=index;}
+     accentSize=key;
+     accentPoints=universe.space.accentAnchors(w,h,s=>world.star(s,camera),index===2);
+   }
+   if(!accentFrame)accentFrame=requestAnimationFrame(accentLoop);
  }
  function renderWorld(now,seg,phase,comparison=false){
    software??=window.createSoftwareAsteroidStage?.(softwareCanvas);
@@ -3972,7 +4021,6 @@ function startReturn(trip=null,header=false){
    layer.dataset.phase=layer.dataset.sequence==='idle'?'idle':'flight';
    if(phase>.996||phase<.004)layer.dataset.progress=(seg+Math.round(phase)).toFixed(3);
    if(seg===-1&&phase<.36)layer.dataset.sequence='hero-pass';
-   if(!comparison&&seg>=0&&!accentFrame&&!document.hidden)accentFrame=requestAnimationFrame(accentLoop);
    return objects;
  }
  if(diagnostics){
@@ -4017,7 +4065,7 @@ function startReturn(trip=null,header=false){
  }
  function render(now){
    raf=0;
-   if(reduced.matches){syncCopy(null);delete port.dataset.voyage;mesh?.clear();planetStage?.clear();return;}
+   if(reduced.matches){stopAccents();syncCopy(null);delete port.dataset.voyage;mesh?.clear();planetStage?.clear();return;}
    port.dataset.voyage='true';
    const width=layer.clientWidth,height=layer.clientHeight;
    if(!width||!height)return;
@@ -4037,6 +4085,7 @@ function startReturn(trip=null,header=false){
      worldSeg=clamp(Math.floor(throughPose.z),-1,1);
      worldPhase=world.distancePhase((throughPose.z-worldSeg)*world.D);
    }
+   let accentTarget=null;
    if(diagnosticFrame||worldActive){
      if(diagnosticFrame){worldSeg=diagnosticFrame.seg;worldPhase=diagnosticFrame.phase;}
      const virtual=worldSeg+worldPhase;
@@ -4055,16 +4104,19 @@ function startReturn(trip=null,header=false){
        const tripAtTarget=!throughPose||(at===throughPose.to&&Math.abs(throughPose.z-at)<.04);
        const docked=!bridging&&tripAtTarget&&port.dataset.sliding===undefined&&at>=0;
        syncCopy(depth,docked?at:null);
+       if(docked&&!throughPose&&launch===null)accentTarget=at;
      }
      layer.dataset.progress=virtual.toFixed(3);
      layer.dataset.layout=w/h<.91?'portrait':h<=520&&w>h?'short-landscape':w/h>=2?'ultrawide':'landscape';
      renderWorld(now,worldSeg,worldPhase,!!diagnosticFrame);
+     syncAccents(accentTarget,now,lastWorld);
      if(diagnosticFrame){
        const d=diagnosticFrame;
        parent.postMessage({type:'portfolio-motion-ready',seq:d.seq,p:d.phase,camera:layer.dataset.worldCamera,lens:layer.dataset.worldLens,objects:layer.dataset.visibleWorld,sequence:layer.dataset.sequence},location.origin);
      }
      return;
    }
+   stopAccents();
    if(lastWorld){lastWorld=null;flow=null;clearTimeout(wakeTimer);delete layer.dataset.cameraMode;}
    if(copyOrigin!==null)for(const panel of panels){
      panel.style.setProperty('--copy-dock','0');
@@ -4078,8 +4130,8 @@ function startReturn(trip=null,header=false){
  function schedule(){if(!raf)raf=requestAnimationFrame(render);}
  port.addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});
  reduced.addEventListener('change',()=>{if(!reduced.matches&&!mesh)setMesh();schedule();});
- new MutationObserver(schedule).observe(track,{attributeFilter:['class']});
- new MutationObserver(schedule).observe(port,{attributeFilter:['data-sliding']});
+ new MutationObserver(schedule).observe(track,{attributeFilter:['class','data-returning','data-release']});
+ new MutationObserver(schedule).observe(port,{attributeFilter:['data-sliding','data-touch-held']});
  new ResizeObserver(schedule).observe(layer);
  document.addEventListener('visibilitychange',schedule);
  schedule();
