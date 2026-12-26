@@ -561,8 +561,18 @@
 #portfolio-landing .roles{bottom:10.2%;font-size:.71rem}}
 @media(max-width:360px){#portfolio-landing .header ul{gap:.65rem}
 #portfolio-landing .roles{flex-direction:column;gap:.1rem;bottom:9.7%;font-size:.66rem}}
+/* Keep the original Home scrub distance; let the destination frame fill
+   the live viewport once the Home-to-Work flight starts. */
+#portfolio-landing{--flight-height:100vh;--flight-height:100svh}
 #portfolio-landing .hero-track.motion-ready{height:224vh;height:224svh}
-#portfolio-landing .motion-ready>.scene{position:sticky;top:0;height:100vh;height:100svh;isolation:isolate;overflow:hidden;background:var(--paper)}
+@supports(height:100dvh){
+ #portfolio-landing .hero-track.motion-ready:is(.work-active,[data-flight],[data-returning="true"]){
+  --flight-height:100dvh;
+  height:calc(124svh + var(--flight-height));
+ }
+}
+html[data-portfolio-route="home"],html[data-portfolio-route="home"] body{background:#04070e}
+#portfolio-landing .motion-ready>.scene{position:sticky;top:0;height:var(--flight-height);isolation:isolate;overflow:hidden;background:var(--paper)}
 #portfolio-landing .motion-ready .hero,#portfolio-landing .motion-ready .work{position:absolute;inset:0;height:100%;min-height:0}
 #portfolio-landing .motion-ready .hero .year,#portfolio-landing .motion-ready .hero .identity,#portfolio-landing .motion-ready .hero .roles{
  transform:translate3d(0,var(--type-rise,0px),0);
@@ -745,7 +755,7 @@ html[data-portfolio-route="home"]{overscroll-behavior-y:none}
 #portfolio-landing .motion-ready .work[data-sliding],
 #portfolio-landing .motion-ready .work[data-touch-held]{scroll-snap-type:none}
 #portfolio-landing .chapter{
- height:100vh;height:100svh;min-height:0;position:relative;scroll-snap-align:start;scroll-snap-stop:always;
+ height:var(--flight-height);min-height:0;position:relative;scroll-snap-align:start;scroll-snap-stop:always;
 }
 #portfolio-landing .chapter{
  display:grid;align-items:stretch;scroll-margin:0;
@@ -828,7 +838,7 @@ html[data-portfolio-route="home"]{overscroll-behavior-y:none}
 }
 @media(max-height:270px){
  /* Allow extra space at extreme zoom so controls and text are not clipped. */
- #portfolio-landing .chapter{height:auto;min-height:100svh}
+ #portfolio-landing .chapter{height:auto;min-height:var(--flight-height)}
  #portfolio-landing .motion-ready .work{scroll-snap-type:y proximity}
 }
 @media(prefers-reduced-motion:reduce){
@@ -837,7 +847,7 @@ html[data-portfolio-route="home"]{overscroll-behavior-y:none}
 
 .contact-footer,#portfolio-landing .chapter.contact-footer{
  position:relative;display:grid;place-items:center;border:0;min-height:0;
- height:100vh;height:100svh;
+ height:100vh;height:var(--flight-height,100svh);
  padding:calc(var(--site-nav-height) + 1rem) var(--site-nav-pad) max(3.4rem,calc(env(safe-area-inset-bottom) + 1rem));
  background:#0b100f;color:#f2f0e7;text-align:center;scroll-snap-align:start;scroll-snap-stop:always;
 }
@@ -858,7 +868,7 @@ html[data-portfolio-route="home"]{overscroll-behavior-y:none}
  .contact-copy{bottom:max(.6rem,env(safe-area-inset-bottom))}
 }
 @media(max-height:260px){
- .contact-footer,#portfolio-landing .chapter.contact-footer{height:auto;min-height:100svh}
+ .contact-footer,#portfolio-landing .chapter.contact-footer{height:auto;min-height:var(--flight-height,100svh)}
  .contact-footer h2{font-size:clamp(2.6rem,17svh,3.5rem)}
 }
 
@@ -1041,7 +1051,7 @@ html.content-motion #page-detail.active{animation:none}
 /* The flight stage never participates in the chapter snap layout. */
 #portfolio-chapters{--voyage-bg:#060d16;background:var(--voyage-bg)!important}
 #portfolio-chapters .voyage-dock{position:sticky;top:0;height:0;z-index:0;pointer-events:none}
-#portfolio-chapters .voyage-stage{position:absolute;inset:0 0 auto;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
+#portfolio-chapters .voyage-stage{position:absolute;inset:0 0 auto;height:var(--flight-height,100vh);overflow:hidden;isolation:isolate}
 .voyage-stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .voyage-body{position:absolute;inset:0 auto auto 0;width:1px;height:1px;opacity:0;transform-style:preserve-3d;perspective:850px}
 .voyage-body img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg)) rotateZ(var(--roll,0deg));backface-visibility:hidden}
@@ -2806,10 +2816,11 @@ function draw(ts){
      work.inert=false;
      const destination=pendingChapter?.jump?pendingChapter.name:'work';
      work.scrollTo({top:chapterOffset(destination),behavior:'instant'});
+     keepPanelPosition();
      lockRelease(ts);
      if(pendingChapter?.header)releaseAt=ts;
      if(!pendingChapter?.trip)activeNav(destination);
-   }else{unlockRelease();activeNav('home');}
+   }else{panelSize=null;unlockRelease();activeNav('home');}
    if(swapped&&hero.contains(active))work.querySelector('#home-work-title').focus({preventScroll:true});
    if(!swapped&&work.contains(active))hero.querySelector('h1').focus({preventScroll:true});
  }
@@ -2987,6 +2998,37 @@ function startReturn(trip=null,header=false){
  function cancelHeroNav(){
    if(heroNavFrame)cancelAnimationFrame(heroNavFrame);heroNavFrame=0;
  }
+ // Preserve the reader's position between the same two sections when
+ // the browser chrome changes the height or the phone rotates.
+ function reproject(y,oldOffsets,newOffsets){
+   const j=y>=oldOffsets[1]?1:0;
+   return mix(newOffsets[j],newOffsets[j+1],clamp((y-oldOffsets[j])/Math.max(1,oldOffsets[j+1]-oldOffsets[j])));
+ }
+ let panelSize=null;
+ function keepPanelPosition(){
+   if(reduce.matches||!track.classList.contains('work-active')||!homeRoute()){
+     panelSize=null;return;
+   }
+   const h=work.clientHeight,w=work.clientWidth;
+   if(!h||!w)return;
+   if(!panelSize||h!==panelSize.h||w!==panelSize.w){
+     const offsets=chapters.map(chapterOffset);
+     if(panelSize&&!navFrame){
+       const map=y=>reproject(y,panelSize.offsets,offsets);
+       const destination=map(panelSize.y);
+       work.scrollTo({top:destination,behavior:'instant'});
+       if(panelSwipe?.drag){
+         panelSwipe.top=destination-panelSwipe.dy;
+         panelSwipe.low=map(panelSwipe.low);
+         panelSwipe.high=map(panelSwipe.high);
+       }
+     }
+     panelSize={h,w,offsets,y:work.scrollTop};
+   }else panelSize.y=work.scrollTop;
+ }
+ new ResizeObserver(keepPanelPosition).observe(work);
+ work.addEventListener('scroll',keepPanelPosition,{passive:true});
+ const panelOffsets=()=>chapters.map(chapterOffset);
  function moveScroll(to,{inner=true,animate=true,quick=false,header=false,trip=null,done=()=>{}}={}){
    cancelSlide(!!trip);
    const from=inner?work.scrollTop:scrollY;
@@ -2997,7 +3039,16 @@ function startReturn(trip=null,header=false){
    if(!animate||reduce.matches||distance<2){jump(to);arrived();return;}
    if(inner){work.dataset.sliding='true';slideTarget=to;}
    const world=window.portfolioWorld;
-   const ofs=inner&&world&&!quick?chapters.map(chapterOffset):[];
+   const startOffsets=inner?panelOffsets():[];
+   const ofs=inner&&world&&!quick?startOffsets:[];
+   let currentH=work.clientHeight,currentW=work.clientWidth,liveOffsets=startOffsets;
+   const resizedOffset=y=>{
+     if(!inner)return y;
+     if(currentH!==work.clientHeight||currentW!==work.clientWidth){
+       currentH=work.clientHeight;currentW=work.clientWidth;liveOffsets=panelOffsets();
+     }
+     return liveOffsets===startOffsets?y:reproject(y,startOffsets,liveOffsets);
+   };
    const leg=ofs.findIndex((low,i)=>i+1<ofs.length&&Math.min(from,to)>=low-1&&Math.max(from,to)<=ofs[i+1]+1);
    if(!trip&&header&&ofs.length>1&&leg<0)trip=makeTrip(innerDepth(from,ofs),innerDepth(to,ofs));
    if(trip){
@@ -3008,7 +3059,8 @@ function startReturn(trip=null,header=false){
        const reached=point.t>=1||dir*(point.z-end)>=0;
        const z=reached?end:point.z;
        paintTrip(trip,{...point,z});
-       jump(reached?to:innerScroll(z,ofs));
+       slideTarget=resizedOffset(to);
+       jump(reached?slideTarget:resizedOffset(innerScroll(z,ofs)));
        if(!reached){navFrame=requestAnimationFrame(tick);return;}
        navFrame=0;slideTarget=null;delete work.dataset.sliding;
        if(point.t>=1)clearTrip();
@@ -3031,7 +3083,8 @@ function startReturn(trip=null,header=false){
      quick||!inner?clamp(220+distance*.2,320,590):Math.round(2260*Math.pow(Math.min(1,distance/Math.max(1,work.clientHeight)),.68)+Math.max(0,distance/Math.max(1,work.clientHeight)-1)*1020);
    const tick=now=>{
      const q=clamp((now-start)/duration);
-     jump(q>=1?to:cinematic?scrollAt(world.flightPhase(p0,p1,q)):mix(from,to,smooth(q)));
+     if(inner)slideTarget=resizedOffset(to);
+     jump(resizedOffset(q>=1?to:cinematic?scrollAt(world.flightPhase(p0,p1,q)):mix(from,to,smooth(q))));
      if(q<1){navFrame=requestAnimationFrame(tick);return;}
      navFrame=0;slideTarget=null;delete work.dataset.sliding;arrived();
    };
