@@ -561,18 +561,25 @@
 #portfolio-landing .roles{bottom:10.2%;font-size:.71rem}}
 @media(max-width:360px){#portfolio-landing .header ul{gap:.65rem}
 #portfolio-landing .roles{flex-direction:column;gap:.1rem;bottom:9.7%;font-size:.66rem}}
-/* Keep the original Home scrub distance; let the destination frame fill
-   the live viewport once the Home-to-Work flight starts. */
-#portfolio-landing{--flight-height:100vh;--flight-height:100svh}
-#portfolio-landing .hero-track.motion-ready{height:224vh;height:224svh}
-@supports(height:100dvh){
- #portfolio-landing .hero-track.motion-ready:is(.work-active,[data-flight],[data-returning="true"]){
-  --flight-height:100dvh;
-  height:calc(124svh + var(--flight-height));
- }
-}
+/* The pinned scene fills the live viewport in every flight state.
+   The extra track length is fixed to the small viewport so browser
+   toolbar movement never changes the Home scrub distance. */
+#portfolio-landing{--flight-height:100vh;--home-scrub:124vh}
+@supports(height:100svh){#portfolio-landing{--home-scrub:124svh}}
+@supports(height:100dvh){#portfolio-landing{--flight-height:100dvh}}
+#portfolio-landing .hero-track.motion-ready{height:calc(var(--home-scrub) + var(--flight-height))}
 html[data-portfolio-route="home"],html[data-portfolio-route="home"] body{background:#04070e}
 #portfolio-landing .motion-ready>.scene{position:sticky;top:0;height:var(--flight-height);isolation:isolate;overflow:hidden;background:var(--paper)}
+/* Paint the sky past the sticky scene while mobile browser chrome is
+   retracting. Keep the live viewport for content and camera coordinates. */
+@supports(height:100lvh){
+ @media(prefers-reduced-motion:no-preference){
+  #portfolio-landing .motion-ready>.scene>#space{
+   position:fixed;inset:0 0 auto;height:max(var(--flight-height),100lvh);
+  }
+ }
+}
+
 #portfolio-landing .motion-ready .hero,#portfolio-landing .motion-ready .work{position:absolute;inset:0;height:100%;min-height:0}
 #portfolio-landing .motion-ready .hero .year,#portfolio-landing .motion-ready .hero .identity,#portfolio-landing .motion-ready .hero .roles{
  transform:translate3d(0,var(--type-rise,0px),0);
@@ -2007,7 +2014,7 @@ function createCircuitSpace(canvas){
  const points=optics?stars.concat(anchors):stars;
  const quietRanks=points.map((_,i)=>seed32(i+807,127));
  const bloom=optics?null:bloomSprite();
- let w=0,h=0,oldTravel=NaN,oldWave=NaN,speed=0,direction=1,oldRig=0,foreground=null,frontContext=null;
+ let w=0,h=0,paintH=0,oldTravel=NaN,oldWave=NaN,speed=0,direction=1,oldRig=0,foreground=null,frontContext=null;
  return {
   idleAnchors:(w,h,travel=0)=>anchors.map(s=>projectStar(s,w,h,travel)),
   paint(width,height,raw,lightProgress,weak,dt,reset,entranceTravel,rig){
@@ -2016,11 +2023,12 @@ function createCircuitSpace(canvas){
    const travel=!weak&&typeof entranceTravel==='number'?entranceTravel:1.15*(.52*nav+.48*ease(nav));
    const wave=weak?0:unit(lightProgress);
    const stillness=optics?1-ease(nav/.46):0;
-   const resize=width!==w||height!==h;
+   const coverHeight=Math.max(height,canvas.clientHeight);
+   const resize=width!==w||height!==h||coverHeight!==paintH;
    if(resize){
-    w=width;h=height;
+    w=width;h=height;paintH=coverHeight;
     const d=Math.min(window.devicePixelRatio||1,1.45);
-    canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+    canvas.width=Math.round(w*d);canvas.height=Math.round(paintH*d);
     ctx.setTransform(d,0,0,d,0,0);
    }
    const delta=Number.isFinite(oldTravel)?travel-oldTravel:0,wasSpeed=speed;
@@ -2042,12 +2050,12 @@ function createCircuitSpace(canvas){
    if(frontContext){frontContext.clearRect(0,0,w,h);frontContext.lineCap='round';frontContext.globalCompositeOperation='lighter';}
    let trails=0,foreTrails=0,longest=0;
    oldTravel=travel;oldWave=wave;oldRig=rigKey;
-   ctx.clearRect(0,0,w,h);
+   ctx.clearRect(0,0,w,paintH);
    const centerX=w*.53,centerY=h*.48;
    const black=ctx.createRadialGradient(centerX,centerY,0,centerX,centerY,Math.max(w,h)*.85);
    const calmShade=(r,g,b)=>'rgb('+[Math.round(r-6*stillness),Math.round(g-7*stillness),Math.round(b-9*stillness)].join(',')+')';
    black.addColorStop(0,calmShade(21,29,42));black.addColorStop(.49,calmShade(11,17,27));black.addColorStop(1,'#04070e');
-   ctx.fillStyle=black;ctx.fillRect(0,0,w,h);
+   ctx.fillStyle=black;ctx.fillRect(0,0,w,paintH);
    const zoom=1+Math.max(-1.2,Math.min(1.65,travel))*.23,nebW=w*1.16*zoom,nebH=h*1.07*zoom;
    ctx.globalAlpha=1-.83*stillness;
    ctx.drawImage(clouds,centerX-nebW*.51,centerY-nebH*.49,nebW,nebH);ctx.globalAlpha=1;
@@ -2063,7 +2071,7 @@ function createCircuitSpace(canvas){
      light.addColorStop(.33,rgba(palette.spill[1],strength*lamp*.61));
      light.addColorStop(.69,rgba(palette.spill[2],strength*lamp*.25));
      light.addColorStop(1,'transparent');
-     ctx.fillStyle=light;ctx.fillRect(0,0,w,h);
+     ctx.fillStyle=light;ctx.fillRect(0,0,w,paintH);
     }
    }
    ctx.lineCap='round';
@@ -2072,9 +2080,9 @@ function createCircuitSpace(canvas){
     const s=points[i];
     if(w<540&&s.deep&&i%3===0)continue;
     const {x,y,z,originX,originY}=rig?.project?rig.project(s):projectStar(s,w,h,travel,rig);
-    const out=x < -4||x>w+4||y < -4||y>h+4;
+    const out=x < -4||x>w+4||y < -4||y>paintH+4;
     const pad=thrust?.34*Math.max(w,h):0;
-    if(x < -4-pad||x>w+4+pad||y < -4-pad||y>h+4+pad)continue;
+    if(x < -4-pad||x>w+4+pad||y < -4-pad||y>paintH+4+pad)continue;
     // Distance to the plate, not screen center. Small depth offsets let the
     // nearest stars pick up light first without a hard expanding color edge.
     const dx=Math.max(0,Math.abs(x-w*.55)-w*(mobile?.28:.26))/(w*.36);
